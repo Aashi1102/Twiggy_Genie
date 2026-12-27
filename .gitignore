@@ -17,3 +17,6 @@ Thumbs.db
 .vercel/
 .freebuff/
 .cloud-attachments/
+
+.vercel
+.env*

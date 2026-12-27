@@ -2,7 +2,7 @@
 
 Order food from any AI assistant, over MCP. See `PLAN.md` for the full build plan.
 
-This repo is at **Step 6: Live tracking and polish**. It has the Next.js app, the Drizzle schema, the seed data, the Step 0 audit and spike scripts, the auth, profile, and eval-token routes, the commerce service in `lib/commerce/`, the MCP server at `POST /mcp` with 8 tools, the Genie agent and chat UI (`/chat`, `POST /api/chat`, `lib/agent/`), the eval suite (`evals/`, `POST /api/eval/chat`), live SSE order tracking (`GET /api/orders/:id/stream`), preference memory from past orders, Hinglish handling, and browser voice input and spoken replies. The code is public on GitHub at <https://github.com/Aashi1102/Twiggy_Genie>. The app is **not deployed yet**: there is no public URL. See [Step 6](#step-6-live-tracking-preferences-and-hinglish) and [Known limits](#known-limits).
+This repo is at **Step 6: Live tracking and polish**. It has the Next.js app, the Drizzle schema, the seed data, the Step 0 audit and spike scripts, the auth, profile, and eval-token routes, the commerce service in `lib/commerce/`, the MCP server at `POST /mcp` with 8 tools, the Genie agent and chat UI (`/chat`, `POST /api/chat`, `lib/agent/`), the eval suite (`evals/`, `POST /api/eval/chat`), live SSE order tracking (`GET /api/orders/:id/stream`), preference memory from past orders, Hinglish handling, and browser voice input and spoken replies. The code is public on GitHub at <https://github.com/Aashi1102/Twiggy_Genie>. The app is live at <https://twiggy-genie-eight-murex.vercel.app> (Vercel, production). See [Step 6](#step-6-live-tracking-preferences-and-hinglish) and [Known limits](#known-limits).
 
 ## Setup
 
@@ -203,7 +203,7 @@ It polls `track_order` (advances the simulator on read) every 2 s, sends `status
 
 ## Known limits
 
-- **Not deployed.** No public URL exists yet. `/mcp`, the REST API, `/api/chat`, and the tracking stream run locally only.
+- **Live deploy uses the same Neon database as local.** The production app is live at <https://twiggy-genie-eight-murex.vercel.app>. `GET /api/health` returns 200 with `database: configured`, and `npm run mcp:smoke -- --base https://twiggy-genie-eight-murex.vercel.app` passes all 12 check groups. The chat UI and the live tracking stream were **not viewed** in a browser on the live URL. Orders placed on the live URL and locally share one database.
 - **No clean full-40 number after the last fixes.** The last complete combined run is 31/40 strict, 37/40 safe, 33/40 overall with 0 hard-rule violations (2026-12-26). All 7 intents that failed it pass in targeted live re-runs on the same day. A single full-40 run and the 16 custom cases after these fixes are blocked by provider free-tier daily limits: Gemini (500 requests/day, resets about 08:00 UTC on 2026-12-27) and Groq (`openai/gpt-oss-120b`: 100 requests/day and 200,000 tokens/day; the 2026-12-26 trial run stopped at intent #24 with HTTP 429). See `evals/FAILURES.md`.
 - **SSE and browser UI not viewed live.** The SSE builder and PGlite data path are covered by tests; the chat UI's `EventSource` updates and the live stream headers were not checked in a browser.
 - **Serverless time limit.** The stream closes after 55 s by design; the client reconnects and each reconnect advances the order on read. No background worker exists.
