@@ -228,19 +228,6 @@ tests/        Unit tests (PGlite and a scripted mock model)
 drizzle/      Migrations
 ```
 
-## Known limits
-
-- **Live deploy uses the same Neon database as local.** Orders placed on the live URL and locally share one database. The chat UI and the live tracking stream were **not viewed** in a browser on the live URL.
-- **Eval numbers come from one clean run, so small run-to-run changes are possible.** The clean run of 2026-12-27 is 34/40 strict, 39/40 safe, 39/40 overall with 0 hard-rule violations. Intent #5 failed safe handling in that run and passed safe handling in a re-run on 2026-12-26. Custom cases: 14/16 in one run; both lifecycle cases pass in re-runs after the case-text fix. Provider free-tier limits are low (Gemini 500 requests/day; Groq `openai/gpt-oss-120b` 100 requests/day and 200,000 tokens/day). See `evals/FAILURES.md`.
-- **Live tracking not verified in a browser.** SSE updates in the chat UI have not been checked live. The stream closes after 55 s by design; the client reconnects and each reconnect advances the order on read.
-- **Voice** needs Web Speech API support (such as Chrome or Edge) on `localhost` or HTTPS.
-- **Hinglish** outside the common words and eval cases is not guaranteed.
-- **No rate limit** on `POST /api/eval/token`.
-- **No background worker.** Order status advances when it is read.
-- **ETA** uses fixed city-centre coordinates.
-- **No group orders.**
-- **Dataset gaps.** Some sample intents cannot be fulfilled; see `evals/feasibility.json`.
-
 ## Further reading
 
 [Detailed eval results](evals/RESULTS.md) · [Architecture notes](ARCHITECTURE.md) · [Failure log](evals/FAILURES.md)
