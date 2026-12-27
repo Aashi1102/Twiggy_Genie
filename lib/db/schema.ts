@@ -291,6 +291,12 @@ export const conversations = pgTable(
   (t) => [index("conversations_user_idx").on(t.userId)],
 );
 
+export const rateLimits = pgTable("rate_limits", {
+  bucket: text("bucket").primaryKey(),
+  windowStart: timestamp("window_start", { withTimezone: true }).notNull().defaultNow(),
+  count: integer("count").notNull().default(0),
+});
+
 export const messages = pgTable(
   "messages",
   {

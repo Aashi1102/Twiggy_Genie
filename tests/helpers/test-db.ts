@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
@@ -18,6 +18,7 @@ export type TestDb = {
 };
 
 const TABLES = [
+  "rate_limits",
   "messages",
   "conversations",
   "order_events",
@@ -38,13 +39,16 @@ const TABLES = [
 export async function createTestDb(): Promise<TestDb> {
   const client = new PGlite();
   const db = drizzle(client, { schema }) as unknown as Db;
-  const migration = readFileSync(
-    path.join(process.cwd(), "drizzle", "0000_init.sql"),
-    "utf8",
-  );
-  for (const chunk of migration.split("--> statement-breakpoint")) {
-    const statement = chunk.trim();
-    if (statement) await client.exec(statement);
+  const migrationDir = path.join(process.cwd(), "drizzle");
+  const files = readdirSync(migrationDir)
+    .filter((file) => file.endsWith(".sql"))
+    .sort();
+  for (const file of files) {
+    const migration = readFileSync(path.join(migrationDir, file), "utf8");
+    for (const chunk of migration.split("--> statement-breakpoint")) {
+      const statement = chunk.trim();
+      if (statement) await client.exec(statement);
+    }
   }
   return {
     db,

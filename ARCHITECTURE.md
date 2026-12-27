@@ -490,7 +490,7 @@ The chat SSE stream is covered by unit tests for the builder and the PGlite `tra
 
 - **Web auth:** email + password. Password hashed with `scrypt` and a per-user salt. Login creates a random session token; only its SHA-256 hash is stored in `sessions`. Cookie is `httpOnly`, `SameSite=Lax`, `Secure` in production, with an expiry. Logout deletes the row.
 - **MCP auth:** opaque random bearer token (32 random bytes), stored as SHA-256 in `api_tokens` with an expiry (24 h for eval tokens, longer for normal tokens). Token lookup happens before any MCP parsing.
-- **Eval token:** `POST /api/eval/token` creates a fresh user and profile and returns only `{"token": "..."}`. No login is needed. Input is normalised (diet and allergen aliases; unknown allergen kept; unknown diet or city → 400). This route is unauthenticated by necessity and should be rate-limited by IP.
+- **Eval token:** `POST /api/eval/token` creates a fresh user and profile and returns only `{"token": "..."}`. No login is needed. Input is normalised (diet and allergen aliases; unknown allergen kept; unknown diet or city → 400). This route is unauthenticated by necessity, so it is rate-limited by client IP (10 requests per minute and 60 per hour, fixed window in the `rate_limits` table). A blocked call returns 429 with `Retry-After` and creates no user.
 - **Isolation tests:** two users; user A cannot read or change user B's cart, orders, confirmations, conversations, or tokens. Confirmation ids from another user return the same error as a random id.
 - **Secrets:** only in env. `.env` is gitignored; `.env.example` has names only. The GitHub repo is public, so check `git status` before the first push.
 

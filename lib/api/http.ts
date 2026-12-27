@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { DbNotConfiguredError } from "../db/client";
 
-export function json(data: unknown, status = 200): NextResponse {
+export function json(
+  data: unknown,
+  status = 200,
+  headers: Record<string, string> = {},
+): NextResponse {
   return NextResponse.json(data, {
     status,
-    headers: { "cache-control": "no-store" },
+    headers: { "cache-control": "no-store", ...headers },
   });
 }
 
