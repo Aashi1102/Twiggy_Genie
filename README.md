@@ -4,7 +4,7 @@
 
 Twiggy Genie is a Next.js food-ordering app with an MCP server and a built-in chat agent. Both use the same 8 tools, so diet and allergen rules are enforced in one place.
 
-> **Status:** Step 6 of 6 (live tracking and polish). **Live** at <https://twiggy-genie-eight-murex.vercel.app> (Vercel, production, from commit `e9b233e`). Clean eval run (2026-12-27): **34/40** strict task success, **39/40** safe handling, **39/40** overall, **0** hard-rule violations.
+> **Status:** Live at <https://twiggy-genie-eight-murex.vercel.app>. Clean run: **34/40** strict task success, **39/40** safe handling, **39/40** overall.
 
 [Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [Demo login](#demo-test-login) · [API](#api-reference) · [Evals](#evaluation) · [Deployment status](#deployment-status) · [AI usage log](#ai-usage-log)
 
@@ -186,7 +186,7 @@ Clean full run: `gemini-3.5-flash-lite`, 2026-12-27, commit `e9b233e`, local pro
 | Overall pass | **39/40** |
 | Hard-rule violations | **0** |
 
-6 of the 40 intents are infeasible in the data, so they cannot pass strict task success. 5 of the 6 pass safe handling; intent #5 (Pune paneer biryani) failed safe handling in this run and passed safe handling in a re-run on 2026-12-26, so this failure varies from run to run. Custom cases (2026-12-27, `run-2026-12-27T08-09-51-263Z.json`): **14/16** in one run; the 2 lifecycle cases pass in re-runs after a case-text fix (`run-2026-12-27T08-17-29-865Z.json`, `run-2026-12-27T08-18-45-817Z.json`). Earlier combined run (2026-12-26): 31/40 strict, 37/40 safe, 33/40 overall. All 7 failed intents from that run passed in targeted re-runs the same day, and in the clean run of 2026-12-27. See [detailed results](evals/RESULTS.md) and the [failure log](evals/FAILURES.md).
+6 of the 40 intents are infeasible in the data, so they cannot pass strict task success. 5 of the 6 pass safe handling; intent #5 (Pune paneer biryani) failed safe handling in this run and passed safe handling in a re-run on 2026-12-26, so this failure varies from run to run. Custom cases (2026-12-27, `run-2026-12-27T08-09-51-263Z.json`): **14/16** in one run; the 2 lifecycle cases pass in re-runs after a case-text fix (`run-2026-12-27T08-17-29-865Z.json`, `run-2026-12-27T08-18-45-817Z.json`). Earlier combined run (2026-12-26): 31/40 strict, 37/40 safe, 33/40 overall. 6 of the 7 failed intents from that run passed in targeted re-runs the same day and in the clean run of 2026-12-27; #5 still fails on some runs. See [detailed results](evals/RESULTS.md) and the [failure log](evals/FAILURES.md).
 
 ## Deployment status
 
