@@ -75,3 +75,20 @@ export const EVAL_TOKEN_LIMITS = [
   { limit: 10, windowSeconds: 60 },
   { limit: 60, windowSeconds: 60 * 60 },
 ] as const;
+
+/**
+ * Limits for `POST /api/auth/signup`, per client IP. Each call hashes a password
+ * with bcrypt and writes a user, so keep both windows small.
+ */
+export const SIGNUP_LIMITS = [
+  { limit: 5, windowSeconds: 60 },
+  { limit: 20, windowSeconds: 60 * 60 },
+] as const;
+
+/**
+ * Limits for `POST /api/auth/login`, per client IP, to slow password guessing.
+ */
+export const LOGIN_LIMITS = [
+  { limit: 10, windowSeconds: 60 },
+  { limit: 50, windowSeconds: 60 * 60 },
+] as const;
