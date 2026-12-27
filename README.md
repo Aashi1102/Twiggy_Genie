@@ -190,7 +190,7 @@ Clean full run: `gemini-3.5-flash-lite`, 2026-12-27, commit `e9b233e`, local pro
 
 ## Deployment status
 
-- **Live URL:** <https://twiggy-genie-eight-murex.vercel.app> (Vercel project `twiggy-genie`, production, built from commit `5bc601e`, deployment `twiggy-genie-ae7ba0mgl-gravity-52df.vercel.app`).
+- **Live URL:** <https://twiggy-genie-eight-murex.vercel.app> (Vercel project `twiggy-genie`, production, built from commit `8546207`, deployment `twiggy-genie-307th4zq7-gravity-52df.vercel.app`).
 - **Health:** `GET /api/health` returns 200 with `database: configured`.
 - **Routes:** `/` returns 200; `/chat` without a session redirects (307) to sign-in; `/mcp` without a token returns 401; `POST /api/eval/token` returns a token.
 - **MCP smoke test:** `npm run mcp:smoke -- --base https://twiggy-genie-eight-murex.vercel.app` passes all 12 check groups.
