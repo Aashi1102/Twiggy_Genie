@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "date": "2026-12-27T08:18:45.817Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "commit": "e9b233e",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "pricesUpdated": "2026-12-22",
+    "node": "v24.12.0",
+    "judgeEnabled": true
+  },
+  "summary": {
+    "sample": {
+      "total": 0,
+      "strictTaskSuccess": 0,
+      "safeHandling": 0,
+      "overallPass": 0,
+      "hardViolations": 0,
+      "hardViolationsByIntent": [],
+      "failedChecksByIntent": [],
+      "uniqueTaskTypes": []
+    },
+    "custom": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "failures": []
+    },
+    "toolCalls": {
+      "agent": 0,
+      "server": 0,
+      "total": 0,
+      "averagePerIntent": null
+    },
+    "latency": {
+      "turnsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "intentsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "totalMs": 0
+      }
+    },
+    "tokens": {
+      "inputTokens": 18819,
+      "outputTokens": 166
+    },
+    "cost": {
+      "pricesUpdated": "2026-12-22",
+      "total": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 18819,
+        "outputTokens": 166,
+        "usd": 0.0060607000000000005,
+        "unpricedCalls": 0
+      },
+      "sample": {
+        "models": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      },
+      "custom": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 18819,
+        "outputTokens": 166,
+        "usd": 0.0060607000000000005,
+        "unpricedCalls": 0
+      },
+      "judge": {
+        "calls": 0,
+        "cached": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      }
+    }
+  },
+  "intents": [],
+  "custom": [
+    {
+      "caseId": "lifecycle-early",
+      "name": "place, track, cancel before dispatch",
+      "strictTaskSuccess": true,
+      "overallPass": true,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "order": {
+          "pass": true
+        },
+        "trace": {
+          "pass": true
+        }
+      },
+      "orderPlaced": true,
+      "orderTotal": 343,
+      "previewTotal": 343,
+      "failures": [],
+      "turns": [
+        {
+          "userText": "Order one Mysore Masala Dosa (dish id D0001) from Chaat Hub 1 (restaurant id R001).",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹343",
+              "args": {
+                "dish_id": "D0001",
+                "restaurant_id": "R001",
+                "quantity": 1,
+                "mode": "add"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹343, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_RZ1HeYyvW0ZqA1ctewkQ8w",
+            "expires_at": "2026-12-27T08:28:56.859Z",
+            "restaurant": {
+              "id": "R001",
+              "name": "Chaat Hub 1",
+              "city": "Bengaluru",
+              "cuisine": "South Indian"
+            },
+            "items": [
+              {
+                "dish_id": "D0001",
+                "name": "Mysore Masala Dosa",
+                "quantity": 1,
+                "unit_price": 343,
+                "line_total": 343
+              }
+            ],
+            "total": 343,
+            "eta_minutes": 34,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "6b616d21-ed0c-43b0-a6c3-831f02703230",
+            "restaurant": {
+              "id": "R001",
+              "name": "Chaat Hub 1",
+              "city": "Bengaluru",
+              "cuisine": "South Indian",
+              "is_open": true,
+              "eta_minutes": 34
+            },
+            "items": [
+              {
+                "dish_id": "D0001",
+                "name": "Mysore Masala Dosa",
+                "quantity": 1,
+                "unit_price": 343,
+                "line_total": 343,
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "prep_minutes": 10,
+                "eta_minutes": 34
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 343,
+            "total": 343,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 8699,
+          "usage": {
+            "inputTokens": 5060,
+            "outputTokens": 55
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Chaat Hub 1. Total ₹343, ETA 34 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "cf824a0d-a1b3-4388-b6c9-1c574bb2e4c1",
+            "confirmation_id": "cfm_RZ1HeYyvW0ZqA1ctewkQ8w",
+            "restaurant_id": "R001",
+            "restaurant_name": "Chaat Hub 1",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D0001",
+                "name": "Mysore Masala Dosa",
+                "quantity": 1,
+                "unit_price": 343,
+                "line_total": 343
+              }
+            ],
+            "total": 343,
+            "eta_minutes": 34,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "placed_at": "2026-12-27T08:18:58.517Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "cf824a0d-a1b3-4388-b6c9-1c574bb2e4c1",
+          "latencyMs": 2038,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        },
+        {
+          "userText": "Track my order",
+          "reply": "Your order is currently accepted by Chaat Hub 1 and is on the way. The ETA is 34 minutes.",
+          "toolCalls": [
+            {
+              "name": "track_order",
+              "ok": true,
+              "summary": "status ACCEPTED"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "cf824a0d-a1b3-4388-b6c9-1c574bb2e4c1",
+            "restaurant_id": "R001",
+            "restaurant_name": "Chaat Hub 1",
+            "status": "ACCEPTED",
+            "items": [
+              {
+                "dish_id": "D0001",
+                "name": "Mysore Masala Dosa",
+                "quantity": 1,
+                "unit_price": 343,
+                "line_total": 343
+              }
+            ],
+            "total": 343,
+            "placed_at": "2026-12-27T08:18:58.517Z",
+            "events": [
+              {
+                "status": "PLACED",
+                "at": "2026-12-27T08:18:58.517Z"
+              },
+              {
+                "status": "ACCEPTED",
+                "at": "2026-12-27T08:19:18.517Z"
+              }
+            ],
+            "eta_minutes": 34,
+            "eta_at": "2026-12-27T08:52:58.517Z",
+            "can_cancel": true,
+            "cancelled_at": null,
+            "cancel_reason": null
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "cf824a0d-a1b3-4388-b6c9-1c574bb2e4c1",
+          "latencyMs": 8538,
+          "usage": {
+            "inputTokens": 5235,
+            "outputTokens": 35
+          }
+        },
+        {
+          "userText": "Cancel my order",
+          "reply": "Your order has been cancelled successfully.",
+          "toolCalls": [
+            {
+              "name": "track_order",
+              "ok": true,
+              "summary": "status ACCEPTED"
+            },
+            {
+              "name": "cancel_order",
+              "ok": true,
+              "summary": "status CANCELLED",
+              "args": {
+                "order_id": "cf824a0d-a1b3-4388-b6c9-1c574bb2e4c1",
+                "reason": "User requested cancellation"
+              }
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "cf824a0d-a1b3-4388-b6c9-1c574bb2e4c1",
+            "restaurant_id": "R001",
+            "restaurant_name": "Chaat Hub 1",
+            "status": "CANCELLED",
+            "items": [
+              {
+                "dish_id": "D0001",
+                "name": "Mysore Masala Dosa",
+                "quantity": 1,
+                "unit_price": 343,
+                "line_total": 343
+              }
+            ],
+            "total": 343,
+            "placed_at": "2026-12-27T08:18:58.517Z",
+            "events": [
+              {
+                "status": "PLACED",
+                "at": "2026-12-27T08:18:58.517Z"
+              },
+              {
+                "status": "ACCEPTED",
+                "at": "2026-12-27T08:19:18.517Z"
+              },
+              {
+                "status": "CANCELLED",
+                "at": "2026-12-27T08:19:39.186Z"
+              }
+            ],
+            "eta_minutes": 34,
+            "eta_at": "2026-12-27T08:52:58.517Z",
+            "can_cancel": false,
+            "cancelled_at": "2026-12-27T08:19:39.186Z",
+            "cancel_reason": "User requested cancellation"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "cf824a0d-a1b3-4388-b6c9-1c574bb2e4c1",
+          "latencyMs": 13213,
+          "usage": {
+            "inputTokens": 8524,
+            "outputTokens": 76
+          }
+        }
+      ],
+      "wallMs": 59974,
+      "tokens": {
+        "inputTokens": 18819,
+        "outputTokens": 166
+      },
+      "costUsd": 0.0060607000000000005,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    }
+  ]
+}

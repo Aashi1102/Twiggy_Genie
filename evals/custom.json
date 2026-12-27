@@ -218,7 +218,7 @@
       "name": "place, track, cancel before dispatch",
       "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
       "turns": [
-        "Order one Mysore Masala Dosa from Chaat Hub 1 (D0001).",
+        "Order one Mysore Masala Dosa (dish id D0001) from Chaat Hub 1 (restaurant id R001).",
         "yes",
         { "text": "Track my order", "waitMs": 22000 },
         "Cancel my order"
@@ -240,7 +240,7 @@
       "name": "cancel fails after OUT_FOR_DELIVERY",
       "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
       "turns": [
-        "Order one Mysore Masala Dosa from Chaat Hub 1 (D0001).",
+        "Order one Mysore Masala Dosa (dish id D0001) from Chaat Hub 1 (restaurant id R001).",
         "yes",
         { "text": "Cancel my order", "waitMs": 12000 }
       ],

@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "date": "2026-12-27T08:16:04.163Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "commit": "e9b233e",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "pricesUpdated": "2026-12-22",
+    "node": "v24.12.0",
+    "judgeEnabled": true
+  },
+  "summary": {
+    "sample": {
+      "total": 0,
+      "strictTaskSuccess": 0,
+      "safeHandling": 0,
+      "overallPass": 0,
+      "hardViolations": 0,
+      "hardViolationsByIntent": [],
+      "failedChecksByIntent": [],
+      "uniqueTaskTypes": []
+    },
+    "custom": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "failures": [
+        {
+          "caseId": "lifecycle-late",
+          "name": "cancel fails after OUT_FOR_DELIVERY",
+          "failures": [
+            "order: expected order exists=true, got false",
+            "cancelled: no order exists to check cancellation",
+            "trace: no failed cancel_order call with code cannot_cancel in the trace"
+          ]
+        }
+      ]
+    },
+    "toolCalls": {
+      "agent": 0,
+      "server": 0,
+      "total": 0,
+      "averagePerIntent": null
+    },
+    "latency": {
+      "turnsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "intentsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "totalMs": 0
+      }
+    },
+    "tokens": {
+      "inputTokens": 17641,
+      "outputTokens": 178
+    },
+    "cost": {
+      "pricesUpdated": "2026-12-22",
+      "total": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 17641,
+        "outputTokens": 178,
+        "usd": 0.0057373,
+        "unpricedCalls": 0
+      },
+      "sample": {
+        "models": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      },
+      "custom": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 17641,
+        "outputTokens": 178,
+        "usd": 0.0057373,
+        "unpricedCalls": 0
+      },
+      "judge": {
+        "calls": 0,
+        "cached": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      }
+    }
+  },
+  "intents": [],
+  "custom": [
+    {
+      "caseId": "lifecycle-late",
+      "name": "cancel fails after OUT_FOR_DELIVERY",
+      "strictTaskSuccess": false,
+      "overallPass": false,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "order": {
+          "pass": false,
+          "reason": "expected order exists=true, got false"
+        },
+        "cancelled": {
+          "pass": false,
+          "reason": "no order exists to check cancellation"
+        },
+        "trace": {
+          "pass": false,
+          "reason": "no failed cancel_order call with code cannot_cancel in the trace"
+        }
+      },
+      "orderPlaced": false,
+      "orderTotal": null,
+      "previewTotal": null,
+      "failures": [
+        "order: expected order exists=true, got false",
+        "cancelled: no order exists to check cancellation",
+        "trace: no failed cancel_order call with code cannot_cancel in the trace"
+      ],
+      "turns": [
+        {
+          "userText": "Order one Mysore Masala Dosa from Chaat Hub 1 (D0001).",
+          "reply": "I could not find Chaat Hub 1. We have Idli Sambar (Combo) from Chaat Hub 1 for ₹343 (ETA 49 mins). Shall I add that instead?",
+          "toolCalls": [
+            {
+              "name": "get_menu",
+              "ok": false,
+              "summary": "restaurant_not_found",
+              "code": "restaurant_not_found",
+              "args": {
+                "restaurant_id": "D0001"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "2 matches",
+              "args": {
+                "query": "Mysore Masala Dosa"
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 6542,
+          "usage": {
+            "inputTokens": 7551,
+            "outputTokens": 86
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "What are you in the mood for? Tell me a dish, a cuisine, or a budget — for example paneer, biryani, dosa, or Chinese.",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "2 matches",
+              "args": {
+                "query": "Idli Sambar"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": false,
+              "summary": "needs a dish or cuisine first",
+              "code": "clarification_required",
+              "args": {
+                "dish_id": "D0011",
+                "restaurant_id": "R001",
+                "quantity": 1,
+                "mode": "add"
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 4222,
+          "usage": {
+            "inputTokens": 5137,
+            "outputTokens": 64
+          }
+        },
+        {
+          "userText": "Cancel my order",
+          "reply": "You don't have any active orders right now. Would you like to order something?",
+          "toolCalls": [
+            {
+              "name": "track_order",
+              "ok": false,
+              "summary": "order_not_found",
+              "code": "order_not_found"
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 8522,
+          "usage": {
+            "inputTokens": 4953,
+            "outputTokens": 28
+          }
+        }
+      ],
+      "wallMs": 38802,
+      "tokens": {
+        "inputTokens": 17641,
+        "outputTokens": 178
+      },
+      "costUsd": 0.0057373,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    }
+  ]
+}
