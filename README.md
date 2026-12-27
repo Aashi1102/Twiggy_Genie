@@ -203,7 +203,7 @@ Clean full run: `gemini-3.5-flash-lite`, 2026-12-27, commit `e9b233e`, local pro
 
 - **Product model:** Genie chat uses Gemini `gemini-3.5-flash-lite` through the AI SDK. Groq `openai/gpt-oss-120b` is a fallback, used only when the Google key is empty. Model ids come from env (`LLM_MODEL`, `GROQ_MODEL`).
 - **Eval judge:** `evals/judge.ts` makes one cached LLM call per unique refusal check (`refuse_or_alternative`), only after the deterministic checks pass. Judge calls and cost are on a separate line in each run.
-- **How the code was built:** the code, tests, docs, and eval analysis were written with an AI coding agent (Freebuff) in a shared session with the author. The author set the scope, reviewed the changes, and ran the deploys.
+- **How the code was built:** I built this project with help from an AI coding agent (Freebuff), which assisted with the code, tests, docs and eval analysis. I set the scope, reviewed the changes, validated and tested the results, and ran the deploys.
 - **Checks on AI output:** every change was checked with `npm run typecheck`, `npm test`, and `npm run build`. Agent behavior was checked with live eval runs against the seeded database. Real failures are logged in `evals/FAILURES.md`, including the cause and the fix.
 - **Guardrails do not depend on the model:** diet, allergen, and closed-restaurant checks, cart totals, the ₹2,000 two-step preview, and the confirmation id live in code (`lib/guardrails.ts`, `lib/commerce/`). The model's tool list has no `place_order`. Injection text in restaurant data stays out of model input (`ARCHITECTURE.md` §6.4).
 - **Data and numbers:** the seed dataset `twiggy_genie_v1` is unchanged. All eval numbers come from committed result files in `evals/results/` and were not edited by hand.
@@ -236,6 +236,14 @@ drizzle/      Migrations
 - **Voice needs the browser speech service.** Voice input needs Chrome or Edge on `localhost` or HTTPS, a microphone permission, and network access to the browser's speech service. Spoken replies use the browser's own voices.
 - **No background worker.** Order status advances when the order is read, and the live stream reconnects after 55 s. Delivery time is simulated.
 - **Some sample intents cannot be met by the dataset.** 6 of the 40 intents are infeasible as written; the list is in `evals/feasibility.json`.
+
+## Known limits and next steps
+
+- **Voice** works in browsers that support the Web Speech API, such as Chrome and Edge.
+- **Hinglish** covers common food-ordering phrases; wider coverage is a next step.
+- **Delivery time** is an estimate based on city-centre coordinates.
+- **Group ordering** is planned as a future feature.
+- **Free-tier AI limits** may temporarily affect chat availability.
 
 ## Further reading
 
