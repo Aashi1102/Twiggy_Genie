@@ -6,7 +6,7 @@ Twiggy Genie is a Next.js food-ordering app with an MCP server and a built-in ch
 
 > **Status:** Live at <https://twiggy-genie-eight-murex.vercel.app>. Clean run: **34/40** strict task success, **39/40** safe handling, **39/40** overall.
 
-[Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [Demo login](#demo-test-login) · [API](#api-reference) · [Evals](#evaluation) · [Deployment status](#deployment-status) · [AI usage log](#ai-usage-log)
+[Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [Demo login](#demo-test-login) · [API](#api-reference) · [Evals](#evaluation) · [Deployment status](#deployment-status) · [AI usage log](#ai-usage-log) · [Limits](#known-limits)
 
 ## Screenshots
 
@@ -228,6 +228,14 @@ scripts/      Seed, audit, spike, smoke test
 tests/        Unit tests (PGlite and a scripted mock model)
 drizzle/      Migrations
 ```
+
+## Known limits
+
+- **Eval numbers come from one clean run.** Small run-to-run changes are possible. The 2026-12-27 run is 34/40 strict, 39/40 safe, 39/40 overall, with 0 hard-rule violations.
+- **Hinglish is best-effort.** Common words and the eval cases are covered. Free-form Hinglish is handled by the model and is not guaranteed.
+- **Voice needs the browser speech service.** Voice input needs Chrome or Edge on `localhost` or HTTPS, a microphone permission, and network access to the browser's speech service. Spoken replies use the browser's own voices.
+- **No background worker.** Order status advances when the order is read, and the live stream reconnects after 55 s. Delivery time is simulated.
+- **Some sample intents cannot be met by the dataset.** 6 of the 40 intents are infeasible as written; the list is in `evals/feasibility.json`.
 
 ## Further reading
 
