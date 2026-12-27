@@ -2,7 +2,7 @@
 
 Order food from any AI assistant, over MCP. See `PLAN.md` for the full build plan.
 
-This repo is at **Step 6: Live tracking and polish**. It has the Next.js app, the Drizzle schema, the seed data, the Step 0 audit and spike scripts, the auth, profile, and eval-token routes, the commerce service in `lib/commerce/`, the MCP server at `POST /mcp` with 8 tools, the Genie agent and chat UI (`/chat`, `POST /api/chat`, `lib/agent/`), the eval suite (`evals/`, `POST /api/eval/chat`), live SSE order tracking (`GET /api/orders/:id/stream`), preference memory from past orders, Hinglish handling, and browser voice input and spoken replies. The app is **not deployed yet**: there is no public URL. See [Step 6](#step-6-live-tracking-preferences-and-hinglish) and [Known limits](#known-limits).
+This repo is at **Step 6: Live tracking and polish**. It has the Next.js app, the Drizzle schema, the seed data, the Step 0 audit and spike scripts, the auth, profile, and eval-token routes, the commerce service in `lib/commerce/`, the MCP server at `POST /mcp` with 8 tools, the Genie agent and chat UI (`/chat`, `POST /api/chat`, `lib/agent/`), the eval suite (`evals/`, `POST /api/eval/chat`), live SSE order tracking (`GET /api/orders/:id/stream`), preference memory from past orders, Hinglish handling, and browser voice input and spoken replies. The code is public on GitHub at <https://github.com/Aashi1102/Twiggy_Genie>. The app is **not deployed yet**: there is no public URL. See [Step 6](#step-6-live-tracking-preferences-and-hinglish) and [Known limits](#known-limits).
 
 ## Setup
 
@@ -117,7 +117,7 @@ The lifecycle custom cases need different simulator speeds: `lifecycle-early` ex
 
 | Model | Date | Commit | Base URL | Strict task success | Safe handling | Overall pass | Hard violations | Failures with reasons |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gemini-3.5-flash-lite | 2026-12-26 | none (no git repo yet) | http://127.0.0.1:3000 | 31/40 | 37/40 | 33/40 | 0 | 7 intents fail a check: early question (3), safe handling (3), above ₹2,000 check (1); details below |
+| gemini-3.5-flash-lite | 2026-12-26 | 568a117 | http://127.0.0.1:3000 | 31/40 | 37/40 | 33/40 | 0 | 7 intents fail a check: early question (3), safe handling (3), above ₹2,000 check (1); details below |
 | gemini-3.5-flash-lite | 2026-12-25 | 05aec67 | http://127.0.0.1:3000 | not run (40 sample intents) | not run | custom cases: 16/16 passed | 0 | none after fixes; 2 real failures fixed (see `evals/FAILURES.md`) |
 
 **40 sample intents (`npm run eval -- --intents all`, 2026-12-26).** Run against the local dev server and the seeded Neon database with `ORDER_SIM_SPEED=1` and `gemini-3.5-flash-lite`. The full run is `evals/results/run-2026-12-26T10-50-00-002Z.json` (23/40 strict, 37/40 safe, 25/40 overall). After the clarify-gate fix in `messageHasFoodKeyword`, the 10 affected intents were re-run on the same day: `evals/results/run-2026-12-26T11-14-09-887Z.json` (8/10 strict, 10/10 safe, 8/10 overall, 0 hard-rule violations). The table above and the numbers below combine the 30 unchanged intents from the full run with the 10 re-run intents.
