@@ -132,7 +132,7 @@ The schema lives in `lib/db/schema.ts`. There are 15 tables in six groups.
 
 | Table | Important columns | Notes |
 | --- | --- | --- |
-| `rate_limits` | `bucket` text PK, `window_start`, `count` | One fixed-window counter per bucket, for example `eval-token:<ip>:0`. Kept in Postgres so the limit is shared by every serverless instance. Rows are small and reused. |
+| `rate_limits` | `bucket` text PK, `window_start`, `count` | One fixed-window counter per bucket, for example `eval-token:<ip>:0`. Kept in Postgres so the limit is shared by every serverless instance. Rows are small and reused. Also used for auth: `auth-signup:<ip>` (5/min, 20/h) and `auth-login:<ip>` (10/min, 50/h). |
 
 ### 3.2 Invariants
 
@@ -626,6 +626,6 @@ Open items to settle while building:
 
 - **`expired` status:** confirmations are treated as expired by timestamp; add a lazy status update to `expired` when read, or leave the status as `active` with the timestamp check. Either way, `place_order` uses the timestamp.
 - **Group orders:** if added, each member's items are checked against the host's profile before preview. This is a bonus path and must not loosen the single-user guardrails.
-- **Rate limiting:** `POST /api/eval/token` is limited by client IP in the `rate_limits` table (fixed window: 10 per minute, 60 per hour), so the limit holds across serverless instances. A blocked call returns 429 with `Retry-After`. The same table can hold limits for the auth routes later.
+- **Rate limiting:** `POST /api/eval/token` is limited by client IP in the `rate_limits` table (fixed window: 10 per minute, 60 per hour). `POST /api/auth/signup` allows 5 per minute and 20 per hour; `POST /api/auth/login` allows 10 per minute and 50 per hour. The limit holds across serverless instances. A blocked call returns 429 with `Retry-After` and creates no user.
 - **Two databases:** production uses the `twiggy_prod` database in the Neon `production` branch. Local development uses `neondb`. The demo account exists only in production.
 - **Model changes:** model ids live in env. Re-run `npm run spike` and a small eval slice after any model or SDK upgrade.
