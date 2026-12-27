@@ -45,7 +45,7 @@ Twiggy Genie has one backend and two front doors.
 | --- | --- | --- |
 | `app/mcp/route.ts` | MCP endpoint (stateless Streamable HTTP, bearer auth) | done |
 | `app/api/health/route.ts` | health check | done |
-| `lib/db/schema.ts` | all 14 tables and 6 enums | done |
+| `lib/db/schema.ts` | all 15 tables and 6 enums | done |
 | `lib/db/data/` | dataset `twiggy_genie_v1`, copied unchanged | done |
 | `lib/db/dataset.ts` | dataset types, validation, `cleanDescription` | done |
 | `lib/guardrails.ts` | diet matrix, allergen aliases, name hints, `checkDish` | done (base) |
@@ -85,7 +85,7 @@ Environment variables are listed in `.env.example`: `DATABASE_URL`, `GOOGLE_GENE
 
 ## 3. Data model
 
-The schema lives in `lib/db/schema.ts`. There are 14 tables in five groups.
+The schema lives in `lib/db/schema.ts`. There are 15 tables in six groups.
 
 ### 3.1 Tables
 
@@ -127,6 +127,12 @@ The schema lives in `lib/db/schema.ts`. There are 14 tables in five groups.
 | --- | --- | --- |
 | `conversations` | `id`, `user_id`, `pending_confirmation_id` FK, `pending_stage` (`none`/`preview_shown`/`high_value_ack`), `pending_until`, timestamps | Pending confirmation state is in the DB, because serverless functions keep no memory between turns. |
 | `messages` | `id`, `conversation_id`, `role`, `content` jsonb, `tool_trace` jsonb, `created_at` | History for multi-turn edits. `tool_trace` keeps the visible trace shown in chat. |
+
+**Rate limiting**
+
+| Table | Important columns | Notes |
+| --- | --- | --- |
+| `rate_limits` | `bucket` text PK, `window_start`, `count` | One fixed-window counter per bucket, for example `eval-token:<ip>:0`. Kept in Postgres so the limit is shared by every serverless instance. Rows are small and reused. |
 
 ### 3.2 Invariants
 
@@ -620,5 +626,6 @@ Open items to settle while building:
 
 - **`expired` status:** confirmations are treated as expired by timestamp; add a lazy status update to `expired` when read, or leave the status as `active` with the timestamp check. Either way, `place_order` uses the timestamp.
 - **Group orders:** if added, each member's items are checked against the host's profile before preview. This is a bonus path and must not loosen the single-user guardrails.
-- **Rate limiting:** `/api/eval/token` and auth routes need a simple IP limit; serverless memory is not reliable, so use a DB or edge-level rule if abuse matters.
+- **Rate limiting:** `POST /api/eval/token` is limited by client IP in the `rate_limits` table (fixed window: 10 per minute, 60 per hour), so the limit holds across serverless instances. A blocked call returns 429 with `Retry-After`. The same table can hold limits for the auth routes later.
+- **Two databases:** production uses the `twiggy_prod` database in the Neon `production` branch. Local development uses `neondb`. The demo account exists only in production.
 - **Model changes:** model ids live in env. Re-run `npm run spike` and a small eval slice after any model or SDK upgrade.

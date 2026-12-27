@@ -133,7 +133,7 @@ Use this test account on the live app (<https://twiggy-genie-eight-murex.vercel.
 | Password | `TwiggyDemo123!` |
 | Profile | veg, peanut allergen, Bengaluru, budget ₹500 |
 
-You can also make a new account at `/signup`. The live app and the local server use the same Neon database, so orders placed on either one are visible on both. This login was checked on the live URL: signup returned 201 and login returned 200 for the demo profile.
+You can also make a new account at `/signup`. The live app uses its own Neon database, separate from the local server, so the demo account exists only on the live URL. This login was checked on the live URL after the split: signup returned 201 and login returned 200 for the demo profile.
 
 ## API reference
 
@@ -146,7 +146,7 @@ You can also make a new account at `/signup`. The live app and the local server 
 | `POST /api/auth/logout` | End the session |
 | `GET /api/me` | Current user and profile |
 | `PATCH /api/me` | Update `name`, `addressLine`, `city`, `diet`, `allergens`, `defaultBudget` |
-| `POST /api/eval/token` | Create a test user and return a 24 h MCP token |
+| `POST /api/eval/token` | Create a test user and return a 24 h MCP token. Limited to 10 requests per minute and 60 per hour per client IP; over the limit it returns 429 `rate_limited` with `Retry-After` |
 
 ### Chat, cart and tracking
 
@@ -190,11 +190,12 @@ Clean full run: `gemini-3.5-flash-lite`, 2026-12-27, commit `e9b233e`, local pro
 
 ## Deployment status
 
-- **Live URL:** <https://twiggy-genie-eight-murex.vercel.app> (Vercel project `twiggy-genie`, production, built from commit `e9b233e`).
+- **Live URL:** <https://twiggy-genie-eight-murex.vercel.app> (Vercel project `twiggy-genie`, production, built from commit `5bc601e`, deployment `twiggy-genie-ae7ba0mgl-gravity-52df.vercel.app`).
 - **Health:** `GET /api/health` returns 200 with `database: configured`.
 - **Routes:** `/` returns 200; `/chat` without a session redirects (307) to sign-in; `/mcp` without a token returns 401; `POST /api/eval/token` returns a token.
 - **MCP smoke test:** `npm run mcp:smoke -- --base https://twiggy-genie-eight-murex.vercel.app` passes all 12 check groups.
-- **Database:** Vercel production and local use the same Neon database (120 restaurants, 3,000 dishes).
+- **Database:** production uses its own Neon database (`twiggy_prod` in the `production` branch, 120 restaurants and 3,000 dishes). The local server uses `neondb`. The two do not share users or orders.
+- **Rate limit:** `POST /api/eval/token` allows 10 requests per minute and 60 per hour per client IP. A blocked call returns 429 `rate_limited` with `Retry-After` and creates no user. Checked on the live URL: request 11 in one minute got 429.
 - **Checks:** `npm run typecheck`, `npm test` (180 passed, 18 files), and `npm run build` pass.
 - **Browser check (2026-12-27):** the live `/chat` page was opened in a Chromium browser and logged in as the demo user. The greeting with 3 lunch meal picks, the weather line (`28°C in Bengaluru · clear sky`), the mic button, and the "Spoken replies" toggle were visible and worked. A Chole Bhature order was placed through the preview and a `yes` reply. The tracker card updated PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY from `GET /api/orders/:id/stream` (EventSource 200, with reconnects), and Genie added a short message for each change. No console errors. The mic entered the listening state, but this browser's speech service returned a `network` error, so speech-to-text and spoken audio were not confirmed. Run `npm run mcp:smoke -- --base <url>` after a change.
 
