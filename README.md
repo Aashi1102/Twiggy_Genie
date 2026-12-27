@@ -6,7 +6,7 @@ Twiggy Genie is a Next.js food-ordering app with an MCP server and a built-in ch
 
 > **Status:** Step 6 of 6 (live tracking and polish). **Live** at <https://twiggy-genie-eight-murex.vercel.app> (Vercel, production, from commit `e9b233e`). Clean eval run (2026-12-27): **34/40** strict task success, **39/40** safe handling, **39/40** overall, **0** hard-rule violations.
 
-[Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [Demo login](#demo-test-login) · [API](#api-reference) · [Evals](#evaluation) · [Deployment status](#deployment-status) · [AI usage log](#ai-usage-log) · [Limits](#known-limits)
+[Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [Demo login](#demo-test-login) · [API](#api-reference) · [Evals](#evaluation) · [Deployment status](#deployment-status) · [AI usage log](#ai-usage-log)
 
 ## Screenshots
 
@@ -196,7 +196,7 @@ Clean full run: `gemini-3.5-flash-lite`, 2026-12-27, commit `e9b233e`, local pro
 - **MCP smoke test:** `npm run mcp:smoke -- --base https://twiggy-genie-eight-murex.vercel.app` passes all 12 check groups.
 - **Database:** Vercel production and local use the same Neon database (120 restaurants, 3,000 dishes).
 - **Checks:** `npm run typecheck`, `npm test` (180 passed, 18 files), and `npm run build` pass.
-- **Not viewed in a browser:** the chat UI, the live SSE stream, the voice controls, and the weather line were not checked in a browser on the live URL. Run `npm run mcp:smoke -- --base <url>` after a change.
+- **Browser check (2026-12-27):** the live `/chat` page was opened in a Chromium browser and logged in as the demo user. The greeting with 3 lunch meal picks, the weather line (`28°C in Bengaluru · clear sky`), the mic button, and the "Spoken replies" toggle were visible and worked. A Chole Bhature order was placed through the preview and a `yes` reply. The tracker card updated PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY from `GET /api/orders/:id/stream` (EventSource 200, with reconnects), and Genie added a short message for each change. No console errors. The mic entered the listening state, but this browser's speech service returned a `network` error, so speech-to-text and spoken audio were not confirmed. Run `npm run mcp:smoke -- --base <url>` after a change.
 
 ## AI usage log
 

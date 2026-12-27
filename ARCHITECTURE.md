@@ -471,7 +471,7 @@ Live tracking (G3) is a separate SSE route, `GET /api/orders/[id]/stream` (`app/
 - The stream polls `track_order` every 2 s (which advances the simulator on read), closes after 55 s, closes early when the order is `DELIVERED` or `CANCELLED`, and stops when the request aborts or the client cancels.
 - In `components/Chat.tsx`, the latest non-terminal order id in the chat opens one `EventSource` (also on page load when the latest order is still active). The `order` snapshot updates the tracking card without a chat message; each `status` event updates the card, appends a short bot message for the new status, and closes on a terminal status. On close, `EventSource` reconnects; a 404 `order_not_found` makes the client close and stop. Unmount closes the source.
 
-The chat SSE stream is covered by unit tests for the builder and the PGlite `track_order` path; the browser `EventSource` flow was not run in this workspace.
+The chat SSE stream is covered by unit tests for the builder and the PGlite `track_order` path. On the live URL (2026-12-27) the browser `EventSource` flow was checked in a Chromium browser: the tracker card updated PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY and the browser opened the stream again after the 55 s close.
 
 ### 8.6 System prompt (outline)
 
