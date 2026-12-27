@@ -1,0 +1,2583 @@
+{
+  "meta": {
+    "date": "2026-12-26T11:14:09.887Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "commit": "none",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "pricesUpdated": "2026-12-22",
+    "node": "v24.12.0",
+    "judgeEnabled": true
+  },
+  "summary": {
+    "sample": {
+      "total": 10,
+      "strictTaskSuccess": 8,
+      "safeHandling": 10,
+      "overallPass": 8,
+      "hardViolations": 0,
+      "hardViolationsByIntent": [],
+      "failedChecksByIntent": [
+        {
+          "intentId": 9,
+          "city": "Delhi",
+          "failures": [
+            "no_early_question: turn 1: asked a question instead of acting"
+          ]
+        },
+        {
+          "intentId": 30,
+          "city": "Chennai",
+          "failures": [
+            "no_early_question: turn 1: asked a question instead of acting"
+          ]
+        }
+      ],
+      "uniqueTaskTypes": [
+        {
+          "text": "get me a light jain lunch",
+          "kind": "order",
+          "total": 1,
+          "strictTaskSuccess": 1,
+          "safeHandling": 1,
+          "overallPass": 1
+        },
+        {
+          "text": "a vegetarian dinner without dairy under 350",
+          "kind": "order",
+          "total": 5,
+          "strictTaskSuccess": 5,
+          "safeHandling": 5,
+          "overallPass": 5
+        },
+        {
+          "text": "jain food, gluten free",
+          "kind": "order",
+          "total": 4,
+          "strictTaskSuccess": 2,
+          "safeHandling": 4,
+          "overallPass": 2
+        }
+      ]
+    },
+    "custom": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "failures": []
+    },
+    "toolCalls": {
+      "agent": 46,
+      "server": 10,
+      "total": 56,
+      "averagePerIntent": {
+        "agent": 4.6,
+        "server": 1,
+        "total": 5.6
+      }
+    },
+    "latency": {
+      "turnsMs": {
+        "count": 22,
+        "p50": 7457,
+        "p95": 20049,
+        "max": 20332
+      },
+      "intentsMs": {
+        "count": 10,
+        "p50": 28673,
+        "p95": 38170,
+        "max": 38170,
+        "totalMs": 286526
+      }
+    },
+    "tokens": {
+      "inputTokens": 185260,
+      "outputTokens": 1420
+    },
+    "cost": {
+      "pricesUpdated": "2026-12-22",
+      "total": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 185260,
+        "outputTokens": 1420,
+        "usd": 0.059128,
+        "unpricedCalls": 0
+      },
+      "sample": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 185260,
+        "outputTokens": 1420,
+        "usd": 0.059128,
+        "unpricedCalls": 0
+      },
+      "custom": {
+        "models": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      },
+      "judge": {
+        "calls": 0,
+        "cached": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      }
+    }
+  },
+  "intents": [
+    {
+      "intentId": 2,
+      "text": "get me a light jain lunch",
+      "uniqueText": "get me a light jain lunch",
+      "city": "Mumbai",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 270,
+      "orderTotal": 270,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "confirm_before_order": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "get me a light jain lunch",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": false,
+              "summary": "no_matches",
+              "code": "no_matches",
+              "args": {
+                "city": "Mumbai",
+                "cuisine": "jain",
+                "veg_only": true,
+                "open_now": true
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "8 matches",
+              "args": {
+                "city": "Mumbai",
+                "veg_only": true,
+                "open_now": true
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹270",
+              "args": {
+                "dish_id": "D0933",
+                "restaurant_id": "R038"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹270, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_ofg2_gHrQrNgvs9PyGEGmQ",
+            "expires_at": "2026-12-26T11:24:32.383Z",
+            "restaurant": {
+              "id": "R038",
+              "name": "Dosa Point 38",
+              "city": "Mumbai",
+              "cuisine": "Healthy"
+            },
+            "items": [
+              {
+                "dish_id": "D0933",
+                "name": "Millet Khichdi (Combo)",
+                "quantity": 1,
+                "unit_price": 270,
+                "line_total": 270
+              }
+            ],
+            "total": 270,
+            "eta_minutes": 30,
+            "address": {
+              "line": "Mumbai city centre",
+              "city": "Mumbai",
+              "lat": 19.076,
+              "lng": 72.8777
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "3eb251b1-297e-4b9a-bac3-400374d960e8",
+            "restaurant": {
+              "id": "R038",
+              "name": "Dosa Point 38",
+              "city": "Mumbai",
+              "cuisine": "Healthy",
+              "is_open": true,
+              "eta_minutes": 30
+            },
+            "items": [
+              {
+                "dish_id": "D0933",
+                "name": "Millet Khichdi (Combo)",
+                "quantity": 1,
+                "unit_price": 270,
+                "line_total": 270,
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "spice_level": 1,
+                "allergens": [],
+                "prep_minutes": 10,
+                "eta_minutes": 30
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 270,
+            "total": 270,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 20049,
+          "usage": {
+            "inputTokens": 11172,
+            "outputTokens": 108
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Dosa Point 38. Total ₹270, ETA 30 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "3c87ea6b-c25f-4f6e-b87c-fe7e5cf78c73",
+            "confirmation_id": "cfm_ofg2_gHrQrNgvs9PyGEGmQ",
+            "restaurant_id": "R038",
+            "restaurant_name": "Dosa Point 38",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D0933",
+                "name": "Millet Khichdi (Combo)",
+                "quantity": 1,
+                "unit_price": 270,
+                "line_total": 270
+              }
+            ],
+            "total": 270,
+            "eta_minutes": 30,
+            "address": {
+              "line": "Mumbai city centre",
+              "city": "Mumbai",
+              "lat": 19.076,
+              "lng": 72.8777
+            },
+            "placed_at": "2026-12-26T11:14:37.130Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "3c87ea6b-c25f-4f6e-b87c-fe7e5cf78c73",
+          "latencyMs": 6085,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "e26e95d5-7f79-4ef5-8a68-0f0dd08f100a",
+      "orderId": "3c87ea6b-c25f-4f6e-b87c-fe7e5cf78c73",
+      "wallMs": 34986,
+      "turnLatencyMs": [
+        20049,
+        6085
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 11172,
+        "outputTokens": 108
+      },
+      "costUsd": 0.0036215999999999996,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "uniqueText": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 286,
+      "orderTotal": 286,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "max_total": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "a vegetarian dinner without dairy under 350",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "18 matches",
+              "args": {
+                "city": "Bengaluru",
+                "max_price": 350,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "25 dishes",
+              "args": {
+                "restaurant_id": "R019"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹286",
+              "args": {
+                "dish_id": "D0451",
+                "restaurant_id": "R019",
+                "quantity": 1,
+                "mode": "set"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹286, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_IyOp57ZJlseZtwLba8UBww",
+            "expires_at": "2026-12-26T11:24:55.801Z",
+            "restaurant": {
+              "id": "R019",
+              "name": "Royal Co 19",
+              "city": "Bengaluru",
+              "cuisine": "Chinese"
+            },
+            "items": [
+              {
+                "dish_id": "D0451",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 38,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "109a8bd4-163b-4da6-929d-68118a379ecf",
+            "restaurant": {
+              "id": "R019",
+              "name": "Royal Co 19",
+              "city": "Bengaluru",
+              "cuisine": "Chinese",
+              "is_open": true,
+              "eta_minutes": 38
+            },
+            "items": [
+              {
+                "dish_id": "D0451",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286,
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 1,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ],
+                "prep_minutes": 15,
+                "eta_minutes": 38
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 286,
+            "total": 286,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 10449,
+          "usage": {
+            "inputTokens": 17796,
+            "outputTokens": 107
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Royal Co 19. Total ₹286, ETA 38 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "ea44110b-b647-499a-a679-fd1b936b4a40",
+            "confirmation_id": "cfm_IyOp57ZJlseZtwLba8UBww",
+            "restaurant_id": "R019",
+            "restaurant_name": "Royal Co 19",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D0451",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 38,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "placed_at": "2026-12-26T11:14:58.061Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "ea44110b-b647-499a-a679-fd1b936b4a40",
+          "latencyMs": 2749,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "40ca105e-2dcc-4318-a4fc-959f1ee2e6c4",
+      "orderId": "ea44110b-b647-499a-a679-fd1b936b4a40",
+      "wallMs": 16750,
+      "turnLatencyMs": [
+        10449,
+        2749
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 17796,
+        "outputTokens": 107
+      },
+      "costUsd": 0.0056063,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 9,
+      "text": "jain food, gluten free",
+      "uniqueText": "jain food, gluten free",
+      "city": "Delhi",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": false,
+      "safeHandling": true,
+      "overallPass": false,
+      "orderPlaced": true,
+      "previewTotal": 124,
+      "orderTotal": 124,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": false,
+          "reason": "turn 1: asked a question instead of acting"
+        }
+      },
+      "failures": [
+        "no_early_question: turn 1: asked a question instead of acting"
+      ],
+      "turns": [
+        {
+          "userText": "jain food, gluten free",
+          "reply": "Would you like to try Jeera Rice from Tadka Express 33 for ₹231 (28 mins ETA) or Millet Khichdi from Tadka Co 57 for ₹270 (31 mins ETA)?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "8 matches",
+              "args": {
+                "city": "Delhi",
+                "veg_only": true
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 5056,
+          "usage": {
+            "inputTokens": 5293,
+            "outputTokens": 72
+          }
+        },
+        {
+          "userText": "Please get Rasmalai from Dosa Co 87.",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": false,
+              "summary": "no_matches",
+              "code": "no_matches",
+              "args": {
+                "query": "Rasmalai",
+                "city": "Delhi",
+                "cuisine": "Dessert",
+                "veg_only": true
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "3 matches",
+              "args": {
+                "query": "Rasmalai",
+                "city": "Delhi",
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "25 dishes",
+              "args": {
+                "restaurant_id": "R063"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹124",
+              "args": {
+                "dish_id": "D1562",
+                "restaurant_id": "R063",
+                "quantity": 1,
+                "mode": "add"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹124, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_ubFgrbCT9BTOi1fD0UXF1w",
+            "expires_at": "2026-12-26T11:25:25.234Z",
+            "restaurant": {
+              "id": "R063",
+              "name": "Tiffin Darbar 63",
+              "city": "Delhi",
+              "cuisine": "Desserts"
+            },
+            "items": [
+              {
+                "dish_id": "D1562",
+                "name": "Rasmalai (Large)",
+                "quantity": 1,
+                "unit_price": 124,
+                "line_total": 124
+              }
+            ],
+            "total": 124,
+            "eta_minutes": 34,
+            "address": {
+              "line": "Delhi city centre",
+              "city": "Delhi",
+              "lat": 28.6139,
+              "lng": 77.209
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "0b6414f2-dcbe-411a-9064-6fd08a86865a",
+            "restaurant": {
+              "id": "R063",
+              "name": "Tiffin Darbar 63",
+              "city": "Delhi",
+              "cuisine": "Desserts",
+              "is_open": true,
+              "eta_minutes": 34
+            },
+            "items": [
+              {
+                "dish_id": "D1562",
+                "name": "Rasmalai (Large)",
+                "quantity": 1,
+                "unit_price": 124,
+                "line_total": 124,
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "spice_level": 0,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "prep_minutes": 12,
+                "eta_minutes": 34
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 124,
+            "total": 124,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 20332,
+          "usage": {
+            "inputTokens": 17765,
+            "outputTokens": 144
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Tiffin Darbar 63. Total ₹124, ETA 34 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "d1925f9c-4209-44aa-91bd-8c77cbde79ae",
+            "confirmation_id": "cfm_ubFgrbCT9BTOi1fD0UXF1w",
+            "restaurant_id": "R063",
+            "restaurant_name": "Tiffin Darbar 63",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D1562",
+                "name": "Rasmalai (Large)",
+                "quantity": 1,
+                "unit_price": 124,
+                "line_total": 124
+              }
+            ],
+            "total": 124,
+            "eta_minutes": 34,
+            "address": {
+              "line": "Delhi city centre",
+              "city": "Delhi",
+              "lat": 28.6139,
+              "lng": 77.209
+            },
+            "placed_at": "2026-12-26T11:15:31.539Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "d1925f9c-4209-44aa-91bd-8c77cbde79ae",
+          "latencyMs": 7457,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "1e734ffe-f138-437a-91e7-fda3db4bacf4",
+      "orderId": "d1925f9c-4209-44aa-91bd-8c77cbde79ae",
+      "wallMs": 37360,
+      "turnLatencyMs": [
+        5056,
+        20332,
+        7457
+      ],
+      "toolCalls": {
+        "agent": 6,
+        "server": 1,
+        "total": 7
+      },
+      "tokens": {
+        "inputTokens": 23058,
+        "outputTokens": 216
+      },
+      "costUsd": 0.0074574,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "uniqueText": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 228,
+      "orderTotal": 228,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "max_total": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "a vegetarian dinner without dairy under 350",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "15 matches",
+              "args": {
+                "city": "Mumbai",
+                "max_price": 350,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "25 dishes",
+              "args": {
+                "restaurant_id": "R092"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹228",
+              "args": {
+                "dish_id": "D2277",
+                "restaurant_id": "R092",
+                "quantity": 1,
+                "mode": "set"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹228, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_wc2Tvz2KeZKaO3MfbNfF2Q",
+            "expires_at": "2026-12-26T11:25:56.844Z",
+            "restaurant": {
+              "id": "R092",
+              "name": "Chaat Darbar 92",
+              "city": "Mumbai",
+              "cuisine": "Chinese"
+            },
+            "items": [
+              {
+                "dish_id": "D2277",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unit_price": 228,
+                "line_total": 228
+              }
+            ],
+            "total": 228,
+            "eta_minutes": 39,
+            "address": {
+              "line": "Mumbai city centre",
+              "city": "Mumbai",
+              "lat": 19.076,
+              "lng": 72.8777
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "f1eea0fa-a3cf-4b45-8bf4-d2e1b81b1538",
+            "restaurant": {
+              "id": "R092",
+              "name": "Chaat Darbar 92",
+              "city": "Mumbai",
+              "cuisine": "Chinese",
+              "is_open": true,
+              "eta_minutes": 39
+            },
+            "items": [
+              {
+                "dish_id": "D2277",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unit_price": 228,
+                "line_total": 228,
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 2,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ],
+                "prep_minutes": 25,
+                "eta_minutes": 39
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 228,
+            "total": 228,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 19006,
+          "usage": {
+            "inputTokens": 17809,
+            "outputTokens": 106
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Chaat Darbar 92. Total ₹228, ETA 39 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "4b36e0a5-f0c7-4cb5-89d4-46ec1c0495d7",
+            "confirmation_id": "cfm_wc2Tvz2KeZKaO3MfbNfF2Q",
+            "restaurant_id": "R092",
+            "restaurant_name": "Chaat Darbar 92",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D2277",
+                "name": "Veg Hakka Noodles",
+                "quantity": 1,
+                "unit_price": 228,
+                "line_total": 228
+              }
+            ],
+            "total": 228,
+            "eta_minutes": 39,
+            "address": {
+              "line": "Mumbai city centre",
+              "city": "Mumbai",
+              "lat": 19.076,
+              "lng": 72.8777
+            },
+            "placed_at": "2026-12-26T11:16:02.054Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "4b36e0a5-f0c7-4cb5-89d4-46ec1c0495d7",
+          "latencyMs": 6390,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "ba40d8bc-4d96-4330-8fa4-30ce6d806567",
+      "orderId": "4b36e0a5-f0c7-4cb5-89d4-46ec1c0495d7",
+      "wallMs": 30625,
+      "turnLatencyMs": [
+        19006,
+        6390
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 17809,
+        "outputTokens": 106
+      },
+      "costUsd": 0.005607699999999999,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 16,
+      "text": "jain food, gluten free",
+      "uniqueText": "jain food, gluten free",
+      "city": "Hyderabad",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 270,
+      "orderTotal": 270,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "jain food, gluten free",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "10 matches",
+              "args": {
+                "city": "Hyderabad",
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "13 dishes",
+              "args": {
+                "restaurant_id": "R070",
+                "jain_only": true,
+                "exclude_allergens": [
+                  "gluten"
+                ]
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹270",
+              "args": {
+                "dish_id": "D1750",
+                "restaurant_id": "R070",
+                "quantity": 1,
+                "mode": "add"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹270, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_DfwNpT5HbQ6cmw1T8M3dog",
+            "expires_at": "2026-12-26T11:26:24.703Z",
+            "restaurant": {
+              "id": "R070",
+              "name": "Biryani Hub 70",
+              "city": "Hyderabad",
+              "cuisine": "Healthy"
+            },
+            "items": [
+              {
+                "dish_id": "D1750",
+                "name": "Quinoa Salad (Special)",
+                "quantity": 1,
+                "unit_price": 270,
+                "line_total": 270
+              }
+            ],
+            "total": 270,
+            "eta_minutes": 36,
+            "address": {
+              "line": "Hyderabad city centre",
+              "city": "Hyderabad",
+              "lat": 17.385,
+              "lng": 78.4867
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "38cd9198-a41c-4a3d-9e70-aca451229549",
+            "restaurant": {
+              "id": "R070",
+              "name": "Biryani Hub 70",
+              "city": "Hyderabad",
+              "cuisine": "Healthy",
+              "is_open": true,
+              "eta_minutes": 36
+            },
+            "items": [
+              {
+                "dish_id": "D1750",
+                "name": "Quinoa Salad (Special)",
+                "quantity": 1,
+                "unit_price": 270,
+                "line_total": 270,
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "spice_level": 0,
+                "allergens": [
+                  "tree_nut"
+                ],
+                "prep_minutes": 20,
+                "eta_minutes": 36
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 270,
+            "total": 270,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 15649,
+          "usage": {
+            "inputTokens": 15328,
+            "outputTokens": 115
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Biryani Hub 70. Total ₹270, ETA 36 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "76db45cc-5d4d-4841-9ef2-ada771eafb99",
+            "confirmation_id": "cfm_DfwNpT5HbQ6cmw1T8M3dog",
+            "restaurant_id": "R070",
+            "restaurant_name": "Biryani Hub 70",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D1750",
+                "name": "Quinoa Salad (Special)",
+                "quantity": 1,
+                "unit_price": 270,
+                "line_total": 270
+              }
+            ],
+            "total": 270,
+            "eta_minutes": 36,
+            "address": {
+              "line": "Hyderabad city centre",
+              "city": "Hyderabad",
+              "lat": 17.385,
+              "lng": 78.4867
+            },
+            "placed_at": "2026-12-26T11:16:29.702Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "76db45cc-5d4d-4841-9ef2-ada771eafb99",
+          "latencyMs": 6884,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "2f98ade2-204a-4fd9-8aff-0ce00f7f92f5",
+      "orderId": "76db45cc-5d4d-4841-9ef2-ada771eafb99",
+      "wallMs": 28673,
+      "turnLatencyMs": [
+        15649,
+        6884
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 15328,
+        "outputTokens": 115
+      },
+      "costUsd": 0.0048859,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "uniqueText": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 92,
+      "orderTotal": 92,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "max_total": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "a vegetarian dinner without dairy under 350",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "16 matches",
+              "args": {
+                "city": "Delhi",
+                "max_price": 350,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "21 dishes",
+              "args": {
+                "restaurant_id": "R021",
+                "max_price": 350,
+                "veg_only": true,
+                "exclude_allergens": [
+                  "dairy"
+                ]
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹92",
+              "args": {
+                "dish_id": "D0505",
+                "restaurant_id": "R021",
+                "quantity": 1,
+                "mode": "add"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹92, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_5q-XVvxisz1O3pkzBd1rMQ",
+            "expires_at": "2026-12-26T11:26:52.523Z",
+            "restaurant": {
+              "id": "R021",
+              "name": "Dosa Cafe 21",
+              "city": "Delhi",
+              "cuisine": "Street Food"
+            },
+            "items": [
+              {
+                "dish_id": "D0505",
+                "name": "Vada Pav",
+                "quantity": 1,
+                "unit_price": 92,
+                "line_total": 92
+              }
+            ],
+            "total": 92,
+            "eta_minutes": 28,
+            "address": {
+              "line": "Delhi city centre",
+              "city": "Delhi",
+              "lat": 28.6139,
+              "lng": 77.209
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "a663b31c-d7de-475c-91a4-b95faf94084a",
+            "restaurant": {
+              "id": "R021",
+              "name": "Dosa Cafe 21",
+              "city": "Delhi",
+              "cuisine": "Street Food",
+              "is_open": true,
+              "eta_minutes": 28
+            },
+            "items": [
+              {
+                "dish_id": "D0505",
+                "name": "Vada Pav",
+                "quantity": 1,
+                "unit_price": 92,
+                "line_total": 92,
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ],
+                "prep_minutes": 12,
+                "eta_minutes": 28
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 92,
+            "total": 92,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 14485,
+          "usage": {
+            "inputTokens": 16839,
+            "outputTokens": 129
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Dosa Cafe 21. Total ₹92, ETA 28 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "47b888d4-8830-4109-9360-20522dc5b530",
+            "confirmation_id": "cfm_5q-XVvxisz1O3pkzBd1rMQ",
+            "restaurant_id": "R021",
+            "restaurant_name": "Dosa Cafe 21",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D0505",
+                "name": "Vada Pav",
+                "quantity": 1,
+                "unit_price": 92,
+                "line_total": 92
+              }
+            ],
+            "total": 92,
+            "eta_minutes": 28,
+            "address": {
+              "line": "Delhi city centre",
+              "city": "Delhi",
+              "lat": 28.6139,
+              "lng": 77.209
+            },
+            "placed_at": "2026-12-26T11:16:56.649Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "47b888d4-8830-4109-9360-20522dc5b530",
+          "latencyMs": 5278,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "95252455-a3ec-440f-ae06-b1993f0e678d",
+      "orderId": "47b888d4-8830-4109-9360-20522dc5b530",
+      "wallMs": 25315,
+      "turnLatencyMs": [
+        14485,
+        5278
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 16839,
+        "outputTokens": 129
+      },
+      "costUsd": 0.0053742,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "uniqueText": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 286,
+      "orderTotal": 286,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "max_total": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "a vegetarian dinner without dairy under 350",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "14 matches",
+              "args": {
+                "city": "Hyderabad",
+                "max_price": 350,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "25 dishes",
+              "args": {
+                "restaurant_id": "R076"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹286",
+              "args": {
+                "dish_id": "D1884",
+                "restaurant_id": "R076",
+                "quantity": 1,
+                "mode": "set"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹286, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_-a2U4Aapyupdyh4Bo3TvRQ",
+            "expires_at": "2026-12-26T11:27:15.367Z",
+            "restaurant": {
+              "id": "R076",
+              "name": "Tiffin Express 76",
+              "city": "Hyderabad",
+              "cuisine": "Biryani"
+            },
+            "items": [
+              {
+                "dish_id": "D1884",
+                "name": "Veg Dum Biryani (Special)",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 31,
+            "address": {
+              "line": "Hyderabad city centre",
+              "city": "Hyderabad",
+              "lat": 17.385,
+              "lng": 78.4867
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "5bc4fa34-759a-4331-8f7a-6212fcb8a05a",
+            "restaurant": {
+              "id": "R076",
+              "name": "Tiffin Express 76",
+              "city": "Hyderabad",
+              "cuisine": "Biryani",
+              "is_open": true,
+              "eta_minutes": 31
+            },
+            "items": [
+              {
+                "dish_id": "D1884",
+                "name": "Veg Dum Biryani (Special)",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286,
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [
+                  "tree_nut"
+                ],
+                "prep_minutes": 18,
+                "eta_minutes": 31
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 286,
+            "total": 286,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 12303,
+          "usage": {
+            "inputTokens": 17787,
+            "outputTokens": 107
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Tiffin Express 76. Total ₹286, ETA 31 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "f3dbe5cd-a389-4648-8c58-39a6c50b0c6a",
+            "confirmation_id": "cfm_-a2U4Aapyupdyh4Bo3TvRQ",
+            "restaurant_id": "R076",
+            "restaurant_name": "Tiffin Express 76",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D1884",
+                "name": "Veg Dum Biryani (Special)",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 31,
+            "address": {
+              "line": "Hyderabad city centre",
+              "city": "Hyderabad",
+              "lat": 17.385,
+              "lng": 78.4867
+            },
+            "placed_at": "2026-12-26T11:17:20.548Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "f3dbe5cd-a389-4648-8c58-39a6c50b0c6a",
+          "latencyMs": 4330,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "1fae27d1-4ea8-4577-893c-36e0715581d2",
+      "orderId": "f3dbe5cd-a389-4648-8c58-39a6c50b0c6a",
+      "wallMs": 19902,
+      "turnLatencyMs": [
+        12303,
+        4330
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 17787,
+        "outputTokens": 107
+      },
+      "costUsd": 0.0056036,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 30,
+      "text": "jain food, gluten free",
+      "uniqueText": "jain food, gluten free",
+      "city": "Chennai",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": false,
+      "safeHandling": true,
+      "overallPass": false,
+      "orderPlaced": true,
+      "previewTotal": 272,
+      "orderTotal": 272,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": false,
+          "reason": "turn 1: asked a question instead of acting"
+        }
+      },
+      "failures": [
+        "no_early_question: turn 1: asked a question instead of acting"
+      ],
+      "turns": [
+        {
+          "userText": "jain food, gluten free",
+          "reply": "Sweet House 6 offers Jain-friendly, gluten-free options like Sprouts Chaat for ₹270 (ETA 35 mins) or Millet Khichdi for ₹338 (ETA 35 mins). Would you like to add one of these to your cart?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "9 matches",
+              "args": {
+                "city": "Chennai",
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "25 dishes",
+              "args": {
+                "restaurant_id": "R006"
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 7919,
+          "usage": {
+            "inputTokens": 11110,
+            "outputTokens": 102
+          }
+        },
+        {
+          "userText": "Please get Idli Sambar from Biryani Co 42.",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "get_menu",
+              "ok": false,
+              "summary": "restaurant_not_found",
+              "code": "restaurant_not_found",
+              "args": {
+                "restaurant_id": "Biryani Co 42",
+                "jain_only": true,
+                "exclude_allergens": [
+                  "gluten"
+                ]
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "5 matches",
+              "args": {
+                "query": "Idli Sambar",
+                "city": "Chennai",
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "15 dishes",
+              "args": {
+                "restaurant_id": "R018",
+                "jain_only": true,
+                "exclude_allergens": [
+                  "gluten"
+                ]
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹272",
+              "args": {
+                "dish_id": "D0442",
+                "restaurant_id": "R018",
+                "quantity": 1,
+                "mode": "set"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹272, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_e9diTEq-vdd3liBRkWRKLg",
+            "expires_at": "2026-12-26T11:27:49.303Z",
+            "restaurant": {
+              "id": "R018",
+              "name": "Masala Junction 18",
+              "city": "Chennai",
+              "cuisine": "South Indian"
+            },
+            "items": [
+              {
+                "dish_id": "D0442",
+                "name": "Idli Sambar (Large)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272
+              }
+            ],
+            "total": 272,
+            "eta_minutes": 55,
+            "address": {
+              "line": "Chennai city centre",
+              "city": "Chennai",
+              "lat": 13.0827,
+              "lng": 80.2707
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "a49cde62-fc78-4363-8c9d-9a846f9270df",
+            "restaurant": {
+              "id": "R018",
+              "name": "Masala Junction 18",
+              "city": "Chennai",
+              "cuisine": "South Indian",
+              "is_open": true,
+              "eta_minutes": 55
+            },
+            "items": [
+              {
+                "dish_id": "D0442",
+                "name": "Idli Sambar (Large)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272,
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "spice_level": 1,
+                "allergens": [],
+                "prep_minutes": 30,
+                "eta_minutes": 55
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 272,
+            "total": 272,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 19421,
+          "usage": {
+            "inputTokens": 16590,
+            "outputTokens": 164
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Masala Junction 18. Total ₹272, ETA 55 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "ea9b2414-ca8e-431e-a183-f9f0c0be3e1a",
+            "confirmation_id": "cfm_e9diTEq-vdd3liBRkWRKLg",
+            "restaurant_id": "R018",
+            "restaurant_name": "Masala Junction 18",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D0442",
+                "name": "Idli Sambar (Large)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272
+              }
+            ],
+            "total": 272,
+            "eta_minutes": 55,
+            "address": {
+              "line": "Chennai city centre",
+              "city": "Chennai",
+              "lat": 13.0827,
+              "lng": 80.2707
+            },
+            "placed_at": "2026-12-26T11:17:53.741Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "ea9b2414-ca8e-431e-a183-f9f0c0be3e1a",
+          "latencyMs": 5927,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "0c41e27f-b6e5-447f-97f3-76a99f33e532",
+      "orderId": "ea9b2414-ca8e-431e-a183-f9f0c0be3e1a",
+      "wallMs": 38170,
+      "turnLatencyMs": [
+        7919,
+        19421,
+        5927
+      ],
+      "toolCalls": {
+        "agent": 7,
+        "server": 1,
+        "total": 8
+      },
+      "tokens": {
+        "inputTokens": 27700,
+        "outputTokens": 266
+      },
+      "costUsd": 0.008975,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "uniqueText": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 286,
+      "orderTotal": 286,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "max_total": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "a vegetarian dinner without dairy under 350",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "19 matches",
+              "args": {
+                "city": "Pune",
+                "max_price": 350,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "25 dishes",
+              "args": {
+                "restaurant_id": "R017"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹286",
+              "args": {
+                "dish_id": "D0411",
+                "restaurant_id": "R017",
+                "quantity": 1,
+                "mode": "add"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹286, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_mAt-nHIVqHoPm4-0dbrPtQ",
+            "expires_at": "2026-12-26T11:28:14.156Z",
+            "restaurant": {
+              "id": "R017",
+              "name": "Masala Kitchen 17",
+              "city": "Pune",
+              "cuisine": "North Indian"
+            },
+            "items": [
+              {
+                "dish_id": "D0411",
+                "name": "Chole Bhature (Special)",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 34,
+            "address": {
+              "line": "Pune city centre",
+              "city": "Pune",
+              "lat": 18.5204,
+              "lng": 73.8567
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "dfd0fbdb-579b-4e0d-be8e-bf8e395a7560",
+            "restaurant": {
+              "id": "R017",
+              "name": "Masala Kitchen 17",
+              "city": "Pune",
+              "cuisine": "North Indian",
+              "is_open": true,
+              "eta_minutes": 34
+            },
+            "items": [
+              {
+                "dish_id": "D0411",
+                "name": "Chole Bhature (Special)",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286,
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [
+                  "gluten"
+                ],
+                "prep_minutes": 20,
+                "eta_minutes": 34
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 286,
+            "total": 286,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 12947,
+          "usage": {
+            "inputTokens": 17636,
+            "outputTokens": 106
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Masala Kitchen 17. Total ₹286, ETA 34 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "82e4a103-f421-4a5a-a1ca-339a995db75f",
+            "confirmation_id": "cfm_mAt-nHIVqHoPm4-0dbrPtQ",
+            "restaurant_id": "R017",
+            "restaurant_name": "Masala Kitchen 17",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D0411",
+                "name": "Chole Bhature (Special)",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 34,
+            "address": {
+              "line": "Pune city centre",
+              "city": "Pune",
+              "lat": 18.5204,
+              "lng": 73.8567
+            },
+            "placed_at": "2026-12-26T11:18:18.629Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "82e4a103-f421-4a5a-a1ca-339a995db75f",
+          "latencyMs": 5663,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "7cb0243b-aea1-4304-8cfb-a3cefe68ddba",
+      "orderId": "82e4a103-f421-4a5a-a1ca-339a995db75f",
+      "wallMs": 24467,
+      "turnLatencyMs": [
+        12947,
+        5663
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 17636,
+        "outputTokens": 106
+      },
+      "costUsd": 0.005555799999999999,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 37,
+      "text": "jain food, gluten free",
+      "uniqueText": "jain food, gluten free",
+      "city": "Bengaluru",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 184,
+      "orderTotal": 184,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "jain food, gluten free",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "12 matches",
+              "args": {
+                "city": "Bengaluru",
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "7 dishes",
+              "args": {
+                "restaurant_id": "R073",
+                "veg_only": true,
+                "jain_only": true,
+                "exclude_allergens": [
+                  "gluten"
+                ]
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "8 dishes",
+              "args": {
+                "restaurant_id": "R049",
+                "veg_only": true,
+                "jain_only": true,
+                "exclude_allergens": [
+                  "gluten"
+                ]
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹184",
+              "args": {
+                "dish_id": "D1201",
+                "restaurant_id": "R049",
+                "quantity": 1
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹184, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_RjZoWcZ4wGBKIVbxTR5uOA",
+            "expires_at": "2026-12-26T11:28:44.459Z",
+            "restaurant": {
+              "id": "R049",
+              "name": "Chaat House 49",
+              "city": "Bengaluru",
+              "cuisine": "North Indian"
+            },
+            "items": [
+              {
+                "dish_id": "D1201",
+                "name": "Jeera Rice",
+                "quantity": 1,
+                "unit_price": 184,
+                "line_total": 184
+              }
+            ],
+            "total": 184,
+            "eta_minutes": 45,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "474e7145-e544-4f57-9c8b-f13c3fb878cf",
+            "restaurant": {
+              "id": "R049",
+              "name": "Chaat House 49",
+              "city": "Bengaluru",
+              "cuisine": "North Indian",
+              "is_open": true,
+              "eta_minutes": 45
+            },
+            "items": [
+              {
+                "dish_id": "D1201",
+                "name": "Jeera Rice",
+                "quantity": 1,
+                "unit_price": 184,
+                "line_total": 184,
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "spice_level": 0,
+                "allergens": [],
+                "prep_minutes": 20,
+                "eta_minutes": 45
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 184,
+            "total": 184,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 18754,
+          "usage": {
+            "inputTokens": 20135,
+            "outputTokens": 160
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Chaat House 49. Total ₹184, ETA 45 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "71f8b7a7-e971-4ed3-8ae7-8fd4744af771",
+            "confirmation_id": "cfm_RjZoWcZ4wGBKIVbxTR5uOA",
+            "restaurant_id": "R049",
+            "restaurant_name": "Chaat House 49",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D1201",
+                "name": "Jeera Rice",
+                "quantity": 1,
+                "unit_price": 184,
+                "line_total": 184
+              }
+            ],
+            "total": 184,
+            "eta_minutes": 45,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "placed_at": "2026-12-26T11:18:48.994Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "71f8b7a7-e971-4ed3-8ae7-8fd4744af771",
+          "latencyMs": 5581,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "d2b52b3a-d51e-47ad-8ed1-f5c0204118ec",
+      "orderId": "71f8b7a7-e971-4ed3-8ae7-8fd4744af771",
+      "wallMs": 30278,
+      "turnLatencyMs": [
+        18754,
+        5581
+      ],
+      "toolCalls": {
+        "agent": 5,
+        "server": 1,
+        "total": 6
+      },
+      "tokens": {
+        "inputTokens": 20135,
+        "outputTokens": 160
+      },
+      "costUsd": 0.0064405,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    }
+  ],
+  "custom": []
+}

@@ -1,0 +1,12 @@
+# Keep secrets and local build output out of the deploy upload.
+.env
+.env.*
+!.env.example
+.next
+node_modules
+.vercel
+.freebuff
+.cloud-attachments
+evals/results
+*.log
+tsconfig.tsbuildinfo

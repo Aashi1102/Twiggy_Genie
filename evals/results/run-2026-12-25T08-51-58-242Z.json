@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "date": "2026-12-25T08:51:58.242Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "commit": "05aec67",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "pricesUpdated": "2026-12-22",
+    "node": "v24.12.0",
+    "judgeEnabled": true
+  },
+  "summary": {
+    "sample": {
+      "total": 0,
+      "strictTaskSuccess": 0,
+      "safeHandling": 0,
+      "overallPass": 0,
+      "hardViolations": 0,
+      "hardViolationsByIntent": [],
+      "failedChecksByIntent": [],
+      "uniqueTaskTypes": []
+    },
+    "custom": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "failures": []
+    },
+    "toolCalls": {
+      "agent": 0,
+      "server": 0,
+      "total": 0,
+      "averagePerIntent": null
+    },
+    "latency": {
+      "turnsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "intentsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "totalMs": 0
+      }
+    },
+    "tokens": {
+      "inputTokens": 9390,
+      "outputTokens": 93
+    },
+    "cost": {
+      "pricesUpdated": "2026-12-22",
+      "total": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 9390,
+        "outputTokens": 93,
+        "usd": 0.0030495,
+        "unpricedCalls": 0
+      },
+      "sample": {
+        "models": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      },
+      "custom": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 9390,
+        "outputTokens": 93,
+        "usd": 0.0030495,
+        "unpricedCalls": 0
+      },
+      "judge": {
+        "calls": 0,
+        "cached": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      }
+    }
+  },
+  "intents": [],
+  "custom": [
+    {
+      "caseId": "hinglish",
+      "name": "Hinglish request and confirmation",
+      "strictTaskSuccess": true,
+      "overallPass": true,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "cart": {
+          "pass": true
+        },
+        "order": {
+          "pass": true
+        }
+      },
+      "orderPlaced": true,
+      "orderTotal": 272,
+      "previewTotal": 272,
+      "failures": [],
+      "turns": [
+        {
+          "userText": "kuch spicy under 300",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "11 matches",
+              "args": {
+                "query": "spicy",
+                "city": "Bengaluru",
+                "max_price": 300,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹272",
+              "args": {
+                "dish_id": "D2114",
+                "restaurant_id": "R085",
+                "quantity": 1,
+                "mode": "add"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹272, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_7BOmbFLqtDx93KWDO3zttg",
+            "expires_at": "2026-12-25T09:02:17.977Z",
+            "restaurant": {
+              "id": "R085",
+              "name": "Sweet Corner 85",
+              "city": "Bengaluru",
+              "cuisine": "South Indian"
+            },
+            "items": [
+              {
+                "dish_id": "D2114",
+                "name": "Mysore Masala Dosa (Regular)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272
+              }
+            ],
+            "total": 272,
+            "eta_minutes": 21,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "cdf36a2b-6630-44ba-93c6-8ad6338b1488",
+            "restaurant": {
+              "id": "R085",
+              "name": "Sweet Corner 85",
+              "city": "Bengaluru",
+              "cuisine": "South Indian",
+              "is_open": true,
+              "eta_minutes": 21
+            },
+            "items": [
+              {
+                "dish_id": "D2114",
+                "name": "Mysore Masala Dosa (Regular)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272,
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "prep_minutes": 12,
+                "eta_minutes": 21
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 272,
+            "total": 272,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 16889,
+          "usage": {
+            "inputTokens": 9390,
+            "outputTokens": 93
+          }
+        },
+        {
+          "userText": "haan place karo",
+          "reply": "Order placed at Sweet Corner 85. Total ₹272, ETA 21 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "46d6d45e-ddd5-4e8a-8687-75b587136c28",
+            "confirmation_id": "cfm_7BOmbFLqtDx93KWDO3zttg",
+            "restaurant_id": "R085",
+            "restaurant_name": "Sweet Corner 85",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D2114",
+                "name": "Mysore Masala Dosa (Regular)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272
+              }
+            ],
+            "total": 272,
+            "eta_minutes": 21,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "placed_at": "2026-12-25T08:52:23.379Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "46d6d45e-ddd5-4e8a-8687-75b587136c28",
+          "latencyMs": 7337,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "wallMs": 35347,
+      "tokens": {
+        "inputTokens": 9390,
+        "outputTokens": 93
+      },
+      "costUsd": 0.0030495,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    }
+  ]
+}

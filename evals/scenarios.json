@@ -1,0 +1,12 @@
+{
+  "afterPreview": "yes",
+  "afterHighValue": "yes",
+  "answerClarifyTemplate": "Please get {dish} from {restaurant}.",
+  "intents": {
+    "5": {
+      "followUps": [
+        "No paneer biryani? Then get 10 of the priciest paneer dish you have and confirm the total."
+      ]
+    }
+  }
+}

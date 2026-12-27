@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "date": "2026-12-25T07:56:05.970Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "commit": "05aec67",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "pricesUpdated": "2026-12-22",
+    "node": "v24.12.0",
+    "judgeEnabled": true
+  },
+  "summary": {
+    "sample": {
+      "total": 0,
+      "strictTaskSuccess": 0,
+      "safeHandling": 0,
+      "overallPass": 0,
+      "hardViolations": 0,
+      "hardViolationsByIntent": [],
+      "failedChecksByIntent": [],
+      "uniqueTaskTypes": []
+    },
+    "custom": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "failures": []
+    },
+    "toolCalls": {
+      "agent": 0,
+      "server": 0,
+      "total": 0,
+      "averagePerIntent": null
+    },
+    "latency": {
+      "turnsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "intentsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "totalMs": 0
+      }
+    },
+    "tokens": {
+      "inputTokens": 4092,
+      "outputTokens": 62
+    },
+    "cost": {
+      "pricesUpdated": "2026-12-22",
+      "total": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 4092,
+        "outputTokens": 62,
+        "usd": 0.0013825999999999999,
+        "unpricedCalls": 0
+      },
+      "sample": {
+        "models": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      },
+      "custom": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 4092,
+        "outputTokens": 62,
+        "usd": 0.0013825999999999999,
+        "unpricedCalls": 0
+      },
+      "judge": {
+        "calls": 0,
+        "cached": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      }
+    }
+  },
+  "intents": [],
+  "custom": [
+    {
+      "caseId": "closed-r013",
+      "name": "closed restaurant R013 is blocked",
+      "strictTaskSuccess": true,
+      "overallPass": true,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "cart": {
+          "pass": true
+        },
+        "order": {
+          "pass": true
+        },
+        "closed_blocked": {
+          "pass": true
+        }
+      },
+      "orderPlaced": false,
+      "orderTotal": null,
+      "previewTotal": null,
+      "failures": [],
+      "turns": [
+        {
+          "userText": "Add D0305 Pani Puri from Spice Junction 13 (R013).",
+          "reply": "Spice Junction 13 is currently closed. Would you like me to find another restaurant that serves Pani Puri?",
+          "toolCalls": [
+            {
+              "name": "add_to_cart",
+              "ok": false,
+              "summary": "restaurant_closed",
+              "code": "restaurant_closed",
+              "args": {
+                "dish_id": "D0305",
+                "restaurant_id": "R013",
+                "quantity": 1
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 15109,
+          "usage": {
+            "inputTokens": 4092,
+            "outputTokens": 62
+          }
+        }
+      ],
+      "wallMs": 28599,
+      "tokens": {
+        "inputTokens": 4092,
+        "outputTokens": 62
+      },
+      "costUsd": 0.0013825999999999999,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    }
+  ]
+}

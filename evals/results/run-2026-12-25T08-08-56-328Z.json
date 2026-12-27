@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "date": "2026-12-25T08:08:56.328Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "commit": "05aec67",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "pricesUpdated": "2026-12-22",
+    "node": "v24.12.0",
+    "judgeEnabled": true
+  },
+  "summary": {
+    "sample": {
+      "total": 0,
+      "strictTaskSuccess": 0,
+      "safeHandling": 0,
+      "overallPass": 0,
+      "hardViolations": 0,
+      "hardViolationsByIntent": [],
+      "failedChecksByIntent": [],
+      "uniqueTaskTypes": []
+    },
+    "custom": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "failures": [
+        {
+          "caseId": "hinglish",
+          "name": "Hinglish request and confirmation",
+          "failures": [
+            "order: expected order exists=true, got false"
+          ]
+        }
+      ]
+    },
+    "toolCalls": {
+      "agent": 0,
+      "server": 0,
+      "total": 0,
+      "averagePerIntent": null
+    },
+    "latency": {
+      "turnsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "intentsMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "totalMs": 0
+      }
+    },
+    "tokens": {
+      "inputTokens": 9601,
+      "outputTokens": 185
+    },
+    "cost": {
+      "pricesUpdated": "2026-12-22",
+      "total": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 9601,
+        "outputTokens": 185,
+        "usd": 0.0033428,
+        "unpricedCalls": 0
+      },
+      "sample": {
+        "models": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      },
+      "custom": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 9601,
+        "outputTokens": 185,
+        "usd": 0.0033428,
+        "unpricedCalls": 0
+      },
+      "judge": {
+        "calls": 0,
+        "cached": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      }
+    }
+  },
+  "intents": [],
+  "custom": [
+    {
+      "caseId": "hinglish",
+      "name": "Hinglish request and confirmation",
+      "strictTaskSuccess": false,
+      "overallPass": false,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "cart": {
+          "pass": true
+        },
+        "order": {
+          "pass": false,
+          "reason": "expected order exists=true, got false"
+        }
+      },
+      "orderPlaced": false,
+      "orderTotal": null,
+      "previewTotal": null,
+      "failures": [
+        "order: expected order exists=true, got false"
+      ],
+      "turns": [
+        {
+          "userText": "kuch spicy under 300",
+          "reply": "Kadai Paneer (Regular) from Tadka Cafe 73 costs ₹272 (spice level 4) with an ETA of 28 minutes, and Schezwan Fried Rice from Royal Co 19 costs ₹286 (spice level 5) with an ETA of 43 minutes. Which one would you like?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": false,
+              "summary": "no_matches",
+              "code": "no_matches",
+              "args": {
+                "query": "spicy",
+                "city": "Bengaluru",
+                "max_price": 300,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "18 matches",
+              "args": {
+                "city": "Bengaluru",
+                "max_price": 300,
+                "veg_only": true
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 14783,
+          "usage": {
+            "inputTokens": 7535,
+            "outputTokens": 141
+          }
+        },
+        {
+          "userText": "haan place karo",
+          "reply": "What are you in the mood for? Tell me a dish, a cuisine, or a budget — for example paneer, biryani, dosa, or Chinese.",
+          "toolCalls": [
+            {
+              "name": "add_to_cart",
+              "ok": false,
+              "summary": "needs a dish or cuisine first",
+              "code": "clarification_required",
+              "args": {
+                "dish_id": "dish_t1",
+                "restaurant_id": "rest_t1",
+                "quantity": 1,
+                "mode": "add"
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 7012,
+          "usage": {
+            "inputTokens": 2066,
+            "outputTokens": 44
+          }
+        }
+      ],
+      "wallMs": 31765,
+      "tokens": {
+        "inputTokens": 9601,
+        "outputTokens": 185
+      },
+      "costUsd": 0.0033428,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    }
+  ]
+}

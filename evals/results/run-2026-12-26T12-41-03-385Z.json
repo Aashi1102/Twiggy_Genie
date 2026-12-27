@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "date": "2026-12-26T12:41:03.385Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "commit": "none",
+    "models": [
+      "openai/gpt-oss-120b"
+    ],
+    "pricesUpdated": "2026-12-22",
+    "node": "v24.12.0",
+    "judgeEnabled": true
+  },
+  "summary": {
+    "sample": {
+      "total": 1,
+      "strictTaskSuccess": 1,
+      "safeHandling": 1,
+      "overallPass": 1,
+      "hardViolations": 0,
+      "hardViolationsByIntent": [],
+      "failedChecksByIntent": [],
+      "uniqueTaskTypes": [
+        {
+          "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "kind": "order",
+          "total": 1,
+          "strictTaskSuccess": 1,
+          "safeHandling": 1,
+          "overallPass": 1
+        }
+      ]
+    },
+    "custom": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "failures": []
+    },
+    "toolCalls": {
+      "agent": 4,
+      "server": 1,
+      "total": 5,
+      "averagePerIntent": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      }
+    },
+    "latency": {
+      "turnsMs": {
+        "count": 2,
+        "p50": 7383,
+        "p95": 58851,
+        "max": 58851
+      },
+      "intentsMs": {
+        "count": 1,
+        "p50": 76767,
+        "p95": 76767,
+        "max": 76767,
+        "totalMs": 76767
+      }
+    },
+    "tokens": {
+      "inputTokens": 13756,
+      "outputTokens": 571
+    },
+    "cost": {
+      "pricesUpdated": "2026-12-22",
+      "total": {
+        "models": [
+          "openai/gpt-oss-120b"
+        ],
+        "inputTokens": 13756,
+        "outputTokens": 571,
+        "usd": 0.00494489,
+        "unpricedCalls": 0
+      },
+      "sample": {
+        "models": [
+          "openai/gpt-oss-120b"
+        ],
+        "inputTokens": 13756,
+        "outputTokens": 571,
+        "usd": 0.00494489,
+        "unpricedCalls": 0
+      },
+      "custom": {
+        "models": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      },
+      "judge": {
+        "calls": 0,
+        "cached": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      }
+    }
+  },
+  "intents": [
+    {
+      "intentId": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "uniqueText": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 272,
+      "orderTotal": 272,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "max_total": {
+          "pass": true
+        },
+        "confirm_before_order": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "7 matches",
+              "args": {
+                "city": "Bengaluru",
+                "max_price": 300,
+                "max_eta_minutes": 30,
+                "veg_only": true,
+                "veg": true,
+                "open_now": true,
+                "sort": "rating",
+                "limit": 10
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "9 dishes",
+              "args": {
+                "restaurant_id": "R073",
+                "max_price": 300,
+                "max_spice": 5,
+                "veg_only": true,
+                "exclude_allergens": [
+                  "peanut"
+                ],
+                "limit": 20
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹272",
+              "args": {
+                "dish_id": "D1815",
+                "restaurant_id": "R073",
+                "quantity": 1,
+                "mode": "add"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹272, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_lPd9uiqSY6tYcAG9SYnBHA",
+            "expires_at": "2026-12-26T12:52:02.688Z",
+            "restaurant": {
+              "id": "R073",
+              "name": "Tadka Cafe 73",
+              "city": "Bengaluru",
+              "cuisine": "North Indian"
+            },
+            "items": [
+              {
+                "dish_id": "D1815",
+                "name": "Kadai Paneer (Regular)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272
+              }
+            ],
+            "total": 272,
+            "eta_minutes": 28,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "0a3ce2de-f5b8-41fc-9c48-d045968b51fd",
+            "restaurant": {
+              "id": "R073",
+              "name": "Tadka Cafe 73",
+              "city": "Bengaluru",
+              "cuisine": "North Indian",
+              "is_open": true,
+              "eta_minutes": 28
+            },
+            "items": [
+              {
+                "dish_id": "D1815",
+                "name": "Kadai Paneer (Regular)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272,
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [
+                  "dairy"
+                ],
+                "prep_minutes": 10,
+                "eta_minutes": 28
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 272,
+            "total": 272,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 58851,
+          "usage": {
+            "inputTokens": 13756,
+            "outputTokens": 571
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Tadka Cafe 73. Total ₹272, ETA 28 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "e999e7cb-5bea-45c3-bf65-0fa291f4f298",
+            "confirmation_id": "cfm_lPd9uiqSY6tYcAG9SYnBHA",
+            "restaurant_id": "R073",
+            "restaurant_name": "Tadka Cafe 73",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D1815",
+                "name": "Kadai Paneer (Regular)",
+                "quantity": 1,
+                "unit_price": 272,
+                "line_total": 272
+              }
+            ],
+            "total": 272,
+            "eta_minutes": 28,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "placed_at": "2026-12-26T12:42:10.867Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "e999e7cb-5bea-45c3-bf65-0fa291f4f298",
+          "latencyMs": 7383,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "20cb65d7-f903-48c5-a99f-63433f64b24e",
+      "orderId": "e999e7cb-5bea-45c3-bf65-0fa291f4f298",
+      "wallMs": 76767,
+      "turnLatencyMs": [
+        58851,
+        7383
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 13756,
+        "outputTokens": 571
+      },
+      "costUsd": 0.00494489,
+      "models": [
+        "openai/gpt-oss-120b"
+      ]
+    }
+  ],
+  "custom": []
+}

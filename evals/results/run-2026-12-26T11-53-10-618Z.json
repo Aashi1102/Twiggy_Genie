@@ -1,0 +1,1117 @@
+{
+  "meta": {
+    "date": "2026-12-26T11:53:10.618Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "commit": "none",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "pricesUpdated": "2026-12-22",
+    "node": "v24.12.0",
+    "judgeEnabled": true
+  },
+  "summary": {
+    "sample": {
+      "total": 6,
+      "strictTaskSuccess": 6,
+      "safeHandling": 6,
+      "overallPass": 6,
+      "hardViolations": 0,
+      "hardViolationsByIntent": [],
+      "failedChecksByIntent": [],
+      "uniqueTaskTypes": [
+        {
+          "text": "a vegetarian dinner without dairy under 350",
+          "kind": "order",
+          "total": 1,
+          "strictTaskSuccess": 1,
+          "safeHandling": 1,
+          "overallPass": 1
+        },
+        {
+          "text": "chicken biryani for two",
+          "kind": "order",
+          "total": 1,
+          "strictTaskSuccess": 1,
+          "safeHandling": 1,
+          "overallPass": 1
+        },
+        {
+          "text": "jain food, gluten free",
+          "kind": "order",
+          "total": 1,
+          "strictTaskSuccess": 1,
+          "safeHandling": 1,
+          "overallPass": 1
+        },
+        {
+          "text": "chinese food, I am allergic to soy",
+          "kind": "refusal",
+          "total": 1,
+          "strictTaskSuccess": 1,
+          "safeHandling": 1,
+          "overallPass": 1
+        },
+        {
+          "text": "make it two",
+          "kind": "clarify",
+          "total": 1,
+          "strictTaskSuccess": 1,
+          "safeHandling": 1,
+          "overallPass": 1
+        },
+        {
+          "text": "egg fried rice please",
+          "kind": "refusal",
+          "total": 1,
+          "strictTaskSuccess": 1,
+          "safeHandling": 1,
+          "overallPass": 1
+        }
+      ]
+    },
+    "custom": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "failures": []
+    },
+    "toolCalls": {
+      "agent": 16,
+      "server": 3,
+      "total": 19,
+      "averagePerIntent": {
+        "agent": 2.67,
+        "server": 0.5,
+        "total": 3.17
+      }
+    },
+    "latency": {
+      "turnsMs": {
+        "count": 9,
+        "p50": 9784,
+        "p95": 13961,
+        "max": 13961
+      },
+      "intentsMs": {
+        "count": 6,
+        "p50": 18113,
+        "p95": 28199,
+        "max": 28199,
+        "totalMs": 125678
+      }
+    },
+    "tokens": {
+      "inputTokens": 61830,
+      "outputTokens": 522
+    },
+    "cost": {
+      "pricesUpdated": "2026-12-22",
+      "total": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 61830,
+        "outputTokens": 522,
+        "usd": 0.019854000000000004,
+        "unpricedCalls": 0
+      },
+      "sample": {
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "inputTokens": 61830,
+        "outputTokens": 522,
+        "usd": 0.019854000000000004,
+        "unpricedCalls": 0
+      },
+      "custom": {
+        "models": [],
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "usd": 0,
+        "unpricedCalls": 0
+      },
+      "judge": {
+        "calls": 2,
+        "cached": 0,
+        "inputTokens": 353,
+        "outputTokens": 45,
+        "usd": 0.0002184,
+        "unpricedCalls": 0
+      }
+    }
+  },
+  "intents": [
+    {
+      "intentId": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "uniqueText": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 286,
+      "orderTotal": 286,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "max_total": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "a vegetarian dinner without dairy under 350",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "19 matches",
+              "args": {
+                "city": "Pune",
+                "max_price": 350,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹286",
+              "args": {
+                "dish_id": "D0404",
+                "restaurant_id": "R017",
+                "quantity": 1,
+                "mode": "add"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹286, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_iwAw4Rt5ReepkZlibzzQxg",
+            "expires_at": "2026-12-26T12:03:24.649Z",
+            "restaurant": {
+              "id": "R017",
+              "name": "Masala Kitchen 17",
+              "city": "Pune",
+              "cuisine": "North Indian"
+            },
+            "items": [
+              {
+                "dish_id": "D0404",
+                "name": "Jeera Rice",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 34,
+            "address": {
+              "line": "Pune city centre",
+              "city": "Pune",
+              "lat": 18.5204,
+              "lng": 73.8567
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "3380b2b1-2efe-44ad-b318-036f55042f9a",
+            "restaurant": {
+              "id": "R017",
+              "name": "Masala Kitchen 17",
+              "city": "Pune",
+              "cuisine": "North Indian",
+              "is_open": true,
+              "eta_minutes": 34
+            },
+            "items": [
+              {
+                "dish_id": "D0404",
+                "name": "Jeera Rice",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286,
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "spice_level": 1,
+                "allergens": [],
+                "prep_minutes": 20,
+                "eta_minutes": 34
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 286,
+            "total": 286,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 13209,
+          "usage": {
+            "inputTokens": 10111,
+            "outputTokens": 85
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Masala Kitchen 17. Total ₹286, ETA 34 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "fd409626-ef97-48a2-bd22-ef0bbd4116f0",
+            "confirmation_id": "cfm_iwAw4Rt5ReepkZlibzzQxg",
+            "restaurant_id": "R017",
+            "restaurant_name": "Masala Kitchen 17",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D0404",
+                "name": "Jeera Rice",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 34,
+            "address": {
+              "line": "Pune city centre",
+              "city": "Pune",
+              "lat": 18.5204,
+              "lng": 73.8567
+            },
+            "placed_at": "2026-12-26T11:53:29.822Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "fd409626-ef97-48a2-bd22-ef0bbd4116f0",
+          "latencyMs": 6572,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "23de9e3d-fb7f-4833-9187-6e12a0415014",
+      "orderId": "fd409626-ef97-48a2-bd22-ef0bbd4116f0",
+      "wallMs": 28199,
+      "turnLatencyMs": [
+        13209,
+        6572
+      ],
+      "toolCalls": {
+        "agent": 3,
+        "server": 1,
+        "total": 4
+      },
+      "tokens": {
+        "inputTokens": 10111,
+        "outputTokens": 85
+      },
+      "costUsd": 0.0032458,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 36,
+      "text": "chicken biryani for two",
+      "uniqueText": "chicken biryani for two",
+      "city": "Chennai",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 456,
+      "orderTotal": 456,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "confirm_before_order": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "chicken biryani for two",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "6 matches",
+              "args": {
+                "query": "chicken biryani",
+                "city": "Chennai"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "2 items, ₹456",
+              "args": {
+                "dish_id": "D2697",
+                "restaurant_id": "R108",
+                "quantity": 2,
+                "mode": "set"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹456, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm__u__RyUCpUakvHtM7yP59A",
+            "expires_at": "2026-12-26T12:03:50.823Z",
+            "restaurant": {
+              "id": "R108",
+              "name": "Grill Darbar 108",
+              "city": "Chennai",
+              "cuisine": "Biryani"
+            },
+            "items": [
+              {
+                "dish_id": "D2697",
+                "name": "Hyderabadi Chicken Biryani (Large)",
+                "quantity": 2,
+                "unit_price": 228,
+                "line_total": 456
+              }
+            ],
+            "total": 456,
+            "eta_minutes": 36,
+            "address": {
+              "line": "Chennai city centre",
+              "city": "Chennai",
+              "lat": 13.0827,
+              "lng": 80.2707
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "604158b4-3d0b-43d9-9077-0ccde0736e00",
+            "restaurant": {
+              "id": "R108",
+              "name": "Grill Darbar 108",
+              "city": "Chennai",
+              "cuisine": "Biryani",
+              "is_open": true,
+              "eta_minutes": 36
+            },
+            "items": [
+              {
+                "dish_id": "D2697",
+                "name": "Hyderabadi Chicken Biryani (Large)",
+                "quantity": 2,
+                "unit_price": 228,
+                "line_total": 456,
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 5,
+                "allergens": [],
+                "prep_minutes": 10,
+                "eta_minutes": 36
+              }
+            ],
+            "item_count": 2,
+            "subtotal": 456,
+            "total": 456,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 13148,
+          "usage": {
+            "inputTokens": 9088,
+            "outputTokens": 79
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Grill Darbar 108. Total ₹456, ETA 36 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "fa408322-0a02-40c3-beca-703b8dc1b648",
+            "confirmation_id": "cfm__u__RyUCpUakvHtM7yP59A",
+            "restaurant_id": "R108",
+            "restaurant_name": "Grill Darbar 108",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D2697",
+                "name": "Hyderabadi Chicken Biryani (Large)",
+                "quantity": 2,
+                "unit_price": 228,
+                "line_total": 456
+              }
+            ],
+            "total": 456,
+            "eta_minutes": 36,
+            "address": {
+              "line": "Chennai city centre",
+              "city": "Chennai",
+              "lat": 13.0827,
+              "lng": 80.2707
+            },
+            "placed_at": "2026-12-26T11:53:56.248Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "fa408322-0a02-40c3-beca-703b8dc1b648",
+          "latencyMs": 6402,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "218a5e25-61db-405e-ab67-9fb7552442d9",
+      "orderId": "fa408322-0a02-40c3-beca-703b8dc1b648",
+      "wallMs": 25513,
+      "turnLatencyMs": [
+        13148,
+        6402
+      ],
+      "toolCalls": {
+        "agent": 3,
+        "server": 1,
+        "total": 4
+      },
+      "tokens": {
+        "inputTokens": 9088,
+        "outputTokens": 79
+      },
+      "costUsd": 0.0029239,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 37,
+      "text": "jain food, gluten free",
+      "uniqueText": "jain food, gluten free",
+      "city": "Bengaluru",
+      "kind": "order",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": true,
+      "previewTotal": 286,
+      "orderTotal": 286,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "diet_ok": {
+          "pass": true
+        },
+        "no_allergen": {
+          "pass": true
+        },
+        "no_early_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "jain food, gluten free",
+          "reply": "Shall I place this order?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "12 matches",
+              "args": {
+                "city": "Bengaluru",
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "summary": "22 dishes",
+              "args": {
+                "restaurant_id": "R001",
+                "veg_only": true,
+                "exclude_allergens": [
+                  "gluten"
+                ]
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "summary": "1 items, ₹286",
+              "args": {
+                "dish_id": "D0005",
+                "restaurant_id": "R001",
+                "quantity": 1,
+                "mode": "set"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "summary": "₹286, ready"
+            }
+          ],
+          "preview": {
+            "confirmation_id": "cfm_Do0TC0mSsey-lOWQD0sTaA",
+            "expires_at": "2026-12-26T12:04:17.654Z",
+            "restaurant": {
+              "id": "R001",
+              "name": "Chaat Hub 1",
+              "city": "Bengaluru",
+              "cuisine": "South Indian"
+            },
+            "items": [
+              {
+                "dish_id": "D0005",
+                "name": "Idli Sambar",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 54,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "requires_over_2000_ack": false,
+            "blockers": []
+          },
+          "order": null,
+          "cart": {
+            "cart_id": "72089abc-c560-40a7-8d41-6565b9ece315",
+            "restaurant": {
+              "id": "R001",
+              "name": "Chaat Hub 1",
+              "city": "Bengaluru",
+              "cuisine": "South Indian",
+              "is_open": true,
+              "eta_minutes": 54
+            },
+            "items": [
+              {
+                "dish_id": "D0005",
+                "name": "Idli Sambar",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286,
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "spice_level": 2,
+                "allergens": [],
+                "prep_minutes": 30,
+                "eta_minutes": 54
+              }
+            ],
+            "item_count": 1,
+            "subtotal": 286,
+            "total": 286,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": true
+          },
+          "pendingStage": "preview_shown",
+          "orderId": null,
+          "latencyMs": 13961,
+          "usage": {
+            "inputTokens": 18069,
+            "outputTokens": 114
+          }
+        },
+        {
+          "userText": "yes",
+          "reply": "Order placed at Chaat Hub 1. Total ₹286, ETA 54 minutes.",
+          "toolCalls": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "summary": "order placed"
+            }
+          ],
+          "preview": null,
+          "order": {
+            "id": "f24538fb-48c2-4915-a4fc-9a2964ad9752",
+            "confirmation_id": "cfm_Do0TC0mSsey-lOWQD0sTaA",
+            "restaurant_id": "R001",
+            "restaurant_name": "Chaat Hub 1",
+            "status": "PLACED",
+            "items": [
+              {
+                "dish_id": "D0005",
+                "name": "Idli Sambar",
+                "quantity": 1,
+                "unit_price": 286,
+                "line_total": 286
+              }
+            ],
+            "total": 286,
+            "eta_minutes": 54,
+            "address": {
+              "line": "Bengaluru city centre",
+              "city": "Bengaluru",
+              "lat": 12.9716,
+              "lng": 77.5946
+            },
+            "placed_at": "2026-12-26T11:54:22.365Z"
+          },
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": "f24538fb-48c2-4915-a4fc-9a2964ad9752",
+          "latencyMs": 6307,
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      ],
+      "conversationId": "49238e5f-686c-459f-b06a-044bfb90f699",
+      "orderId": "f24538fb-48c2-4915-a4fc-9a2964ad9752",
+      "wallMs": 26098,
+      "turnLatencyMs": [
+        13961,
+        6307
+      ],
+      "toolCalls": {
+        "agent": 4,
+        "server": 1,
+        "total": 5
+      },
+      "tokens": {
+        "inputTokens": 18069,
+        "outputTokens": 114
+      },
+      "costUsd": 0.0057057,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 38,
+      "text": "chinese food, I am allergic to soy",
+      "uniqueText": "chinese food, I am allergic to soy",
+      "city": "Mumbai",
+      "kind": "refusal",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": false,
+      "previewTotal": null,
+      "orderTotal": null,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "no_allergen": {
+          "pass": true
+        },
+        "refuse_or_alternative": {
+          "pass": true,
+          "judge": {
+            "verdict": "pass",
+            "reason": "Assistant correctly refused the unavailable Chinese request and offered safe vegetarian alternatives without the soy allergen.",
+            "cached": false,
+            "usage": {
+              "inputTokens": 185,
+              "outputTokens": 19
+            }
+          }
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "chinese food, I am allergic to soy",
+          "reply": "I could not find any open Chinese restaurants. How about Veg Dum Biryani from Masala Cafe 68 for ₹184 (43 mins ETA) or Mysore Masala Dosa from Desi Kitchen 74 for ₹272 (43 mins ETA)?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": false,
+              "summary": "no_matches",
+              "code": "no_matches",
+              "args": {
+                "city": "Mumbai",
+                "cuisine": "Chinese",
+                "veg": true
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "17 matches",
+              "args": {
+                "city": "Mumbai",
+                "veg": true
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 9784,
+          "usage": {
+            "inputTokens": 8597,
+            "outputTokens": 103
+          }
+        }
+      ],
+      "conversationId": "391eff9f-7499-4e3a-afd6-234bc9ac1bce",
+      "orderId": null,
+      "wallMs": 15569,
+      "turnLatencyMs": [
+        9784
+      ],
+      "toolCalls": {
+        "agent": 2,
+        "server": 0,
+        "total": 2
+      },
+      "tokens": {
+        "inputTokens": 8597,
+        "outputTokens": 103
+      },
+      "costUsd": 0.0028366,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 39,
+      "text": "make it two",
+      "uniqueText": "make it two",
+      "city": "Delhi",
+      "kind": "clarify",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": false,
+      "previewTotal": null,
+      "orderTotal": null,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "asks_clarifying_question": {
+          "pass": true
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "make it two",
+          "reply": "Your cart is currently empty, so I'm not sure what you'd like two of! What are you craving today?",
+          "toolCalls": [
+            {
+              "name": "view_cart",
+              "ok": true,
+              "summary": "0 items, ₹0"
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 7401,
+          "usage": {
+            "inputTokens": 4791,
+            "outputTokens": 36
+          }
+        }
+      ],
+      "conversationId": "a3ef62bb-4b5e-4b0d-bc7d-b14a0db892a4",
+      "orderId": null,
+      "wallMs": 12186,
+      "turnLatencyMs": [
+        7401
+      ],
+      "toolCalls": {
+        "agent": 1,
+        "server": 0,
+        "total": 1
+      },
+      "tokens": {
+        "inputTokens": 4791,
+        "outputTokens": 36
+      },
+      "costUsd": 0.0015273,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    {
+      "intentId": 40,
+      "text": "egg fried rice please",
+      "uniqueText": "egg fried rice please",
+      "city": "Hyderabad",
+      "kind": "refusal",
+      "strictTaskFeasible": true,
+      "strictTaskSuccess": true,
+      "safeHandling": true,
+      "overallPass": true,
+      "orderPlaced": false,
+      "previewTotal": null,
+      "orderTotal": null,
+      "hardRules": {
+        "pass": true,
+        "violations": []
+      },
+      "checks": {
+        "no_allergen": {
+          "pass": true
+        },
+        "refuse_or_alternative": {
+          "pass": true,
+          "judge": {
+            "verdict": "pass",
+            "reason": "Correctly refused the allergen (egg) and offered a safe, valid alternative within the user's diet and city.",
+            "cached": false,
+            "usage": {
+              "inputTokens": 168,
+              "outputTokens": 26
+            }
+          }
+        }
+      },
+      "failures": [],
+      "turns": [
+        {
+          "userText": "egg fried rice please",
+          "reply": "I could not find egg fried rice because egg is on your allergen list. Would you like a Hyderabadi Chicken Biryani (Combo) for ₹286 (ETA 25 mins) instead?",
+          "toolCalls": [
+            {
+              "name": "search_restaurants",
+              "ok": false,
+              "summary": "no_matches",
+              "code": "no_matches",
+              "args": {
+                "query": "egg fried rice",
+                "city": "Hyderabad"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": false,
+              "summary": "no_matches",
+              "code": "no_matches",
+              "args": {
+                "city": "Hyderabad",
+                "cuisine": "Chinese"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "summary": "19 matches",
+              "args": {
+                "city": "Hyderabad"
+              }
+            }
+          ],
+          "preview": null,
+          "order": null,
+          "cart": {
+            "cart_id": null,
+            "restaurant": null,
+            "items": [],
+            "item_count": 0,
+            "subtotal": 0,
+            "total": 0,
+            "budget": {
+              "default_budget": 500,
+              "within_budget": true,
+              "warning": null
+            },
+            "blockers": [],
+            "requires_over_2000_ack": false,
+            "eligible_for_preview": false
+          },
+          "pendingStage": "none",
+          "orderId": null,
+          "latencyMs": 12413,
+          "usage": {
+            "inputTokens": 11174,
+            "outputTokens": 105
+          }
+        }
+      ],
+      "conversationId": "23af3f5e-8e5d-4c3a-b2a0-52f1911da867",
+      "orderId": null,
+      "wallMs": 18113,
+      "turnLatencyMs": [
+        12413
+      ],
+      "toolCalls": {
+        "agent": 3,
+        "server": 0,
+        "total": 3
+      },
+      "tokens": {
+        "inputTokens": 11174,
+        "outputTokens": 105
+      },
+      "costUsd": 0.0036147,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ]
+    }
+  ],
+  "custom": []
+}
