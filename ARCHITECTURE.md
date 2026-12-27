@@ -1,8 +1,8 @@
 # Twiggy Genie — Architecture
 
-This document explains how the pieces of Twiggy Genie fit together and why. It follows `PLAN.md`. The plan is the source for scope and rules; this file covers the design.
+This document explains how the pieces of Twiggy Genie fit together and why. The README covers setup, eval results, and limits; this file covers the design.
 
-**Status.** The repo is at Step 6 (live tracking and polish). It has the Next.js app, the full Drizzle schema, the dataset, guardrails, city and ETA helpers, seed, audit, and spike scripts, the first migration, auth and profile routes, the commerce service, the MCP server at `POST /mcp`, the Genie orchestrator plus chat UI, the eval driver (`evals/run.ts`, `evals/checks.ts`, `evals/cost.ts`, `evals/judge.ts`) with `POST /api/eval/chat`, live SSE order tracking at `GET /api/orders/:id/stream`, preference memory from past orders, and Hinglish handling. Deploy is **not done**: there is no public URL. Sections below describe the agreed design; where the code fixes a detail, this document points to the file.
+**Status.** The repo is at Step 6 (live tracking and polish). It has the Next.js app, the full Drizzle schema, the dataset, guardrails, city and ETA helpers, seed, audit, and spike scripts, the first migration, auth and profile routes, the commerce service, the MCP server at `POST /mcp`, the Genie orchestrator plus chat UI, the eval driver (`evals/run.ts`, `evals/checks.ts`, `evals/cost.ts`, `evals/judge.ts`) with `POST /api/eval/chat`, live SSE order tracking at `GET /api/orders/:id/stream`, preference memory from past orders, Hinglish handling, and browser voice input and spoken replies. Deploy is **done**: the app is live at <https://twiggy-genie-eight-murex.vercel.app> (Vercel, production; Postgres on Neon). The clean eval run of 2026-12-27 is 34/40 strict, 39/40 safe, 39/40 overall with 0 hard-rule violations (`evals/results/run-2026-12-27T08-00-48-348Z.json`). Sections below describe the agreed design; where the code fixes a detail, this document points to the file.
 
 ---
 
@@ -75,7 +75,7 @@ Twiggy Genie has one backend and two front doors.
 | Next.js App Router, Node runtime | UI, REST, chat stream, and MCP in one deploy. | Route handlers must not hold state between requests. |
 | Postgres + Drizzle | Transactions for order placement, clean relations, partial indexes, and text arrays for allergens. | Use DB constraints for invariants, not only app checks. |
 | Stateless MCP Streamable HTTP | Works on serverless. User identity comes from the bearer token, not a session. | `POST /mcp` only. `GET` and `DELETE` return 405. A new `McpServer` is built per request. |
-| Gemini 2.5 Flash via AI SDK, Groq fallback | Good tool calling and low cost. Model ids come from env. | LLM output is never trusted for money, diet, or allergens. |
+| Gemini `gemini-3.5-flash-lite` via AI SDK, Groq fallback | Good tool calling and low cost. Model ids come from env. | LLM output is never trusted for money, diet, or allergens. |
 | Serverless order simulator | No queue or worker to run. | Status is derived from `placed_at` and advanced on read. |
 | Live updates by SSE with reconnect | Serverless responses have time limits. | Tracking stream closes after 55 s; the client reconnects and advances on read. |
 
@@ -614,7 +614,7 @@ Kept apart from the 40 sample intents, same driver:
 
 ## 12. Build order and open items
 
-Build order follows PLAN §12: Step 0 audit and spike (done), then setup and auth, commerce service, MCP tools, Genie orchestrator and UI, evals, live tracking and deploy, then bonus features (Hinglish, voice, group orders, time-of-day picks).
+Build order: Step 0 audit and spike (done), then setup and auth, commerce service, MCP tools, Genie orchestrator and UI, evals, live tracking and deploy (done), then bonus features (Hinglish, voice, and time-of-day picks done; group orders not built).
 
 Open items to settle while building:
 

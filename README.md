@@ -1,6 +1,6 @@
 # Twiggy Genie
 
-Order food from any AI assistant, over MCP. See `PLAN.md` for the full build plan.
+Order food from any AI assistant, over MCP. See `ARCHITECTURE.md` for the design, data model, and trade-offs.
 
 This repo is at **Step 6: Live tracking and polish**. It has the Next.js app, the Drizzle schema, the seed data, the Step 0 audit and spike scripts, the auth, profile, and eval-token routes, the commerce service in `lib/commerce/`, the MCP server at `POST /mcp` with 8 tools, the Genie agent and chat UI (`/chat`, `POST /api/chat`, `lib/agent/`), the eval suite (`evals/`, `POST /api/eval/chat`), live SSE order tracking (`GET /api/orders/:id/stream`), preference memory from past orders, Hinglish handling, and browser voice input and spoken replies. The code is public on GitHub at <https://github.com/Aashi1102/Twiggy_Genie>. The app is live at <https://twiggy-genie-eight-murex.vercel.app> (Vercel, production). See [Step 6](#step-6-live-tracking-preferences-and-hinglish) and [Known limits](#known-limits).
 
@@ -48,6 +48,18 @@ curl -s -X POST http://localhost:3000/api/eval/token \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
+## Demo test login
+
+Use this test account on the live app (<https://twiggy-genie-eight-murex.vercel.app/login>) or on the local server:
+
+| Field | Value |
+| --- | --- |
+| Email | `demo@gmail.com` |
+| Password | `TwiggyDemo123!` |
+| Profile | veg, peanut allergen, Bengaluru, budget ₹500 |
+
+You can also make a new account at `/signup`. The live app and the local server use the same Neon database, so orders placed on either one are visible on both. This login was checked on the live URL: signup returned 201 and login returned 200 for the demo profile.
+
 ## Step 3 MCP server
 
 `POST /mcp` is a stateless Streamable HTTP MCP endpoint. Every request needs `Authorization: Bearer <token>` (a token from `/api/eval/token`). Missing, bad, or expired tokens get `401` with `WWW-Authenticate: Bearer`. `GET` and `DELETE` return `405`.
@@ -65,7 +77,7 @@ npm run mcp:smoke      # in another terminal
 
 The smoke script creates two eval users, then checks: 401/405 gates, `tools/list` shows 8 tools, search filters and aliases, menu safe flags, diet/allergen/closed-restaurant blocks, preview → place → track → cancel, cart-changed and superseded confirmations, the two-step preview above ₹2,000, replay block, and cross-user isolation. Confirmation expiry (10 min) is covered by unit tests and not by the smoke script.
 
-Draft with `PLAN.md` and `ARCHITECTURE.md`.
+Draft with `ARCHITECTURE.md` and this README.
 
 ## Step 4 Genie chat agent
 
@@ -215,6 +227,15 @@ It polls `track_order` (advances the simulator on read) every 2 s, sends `status
 
 **What was checked.** `npm run typecheck`, `npm test` (180 passed, 18 files), and `npm run build` pass. `npm run mcp:smoke` passes 12 check groups against the local server and against the live Vercel URL. The clean full-40 eval run of 2026-12-27 gives 34/40 strict, 39/40 safe, 39/40 overall and 0 hard-rule violations. The 2026-12-27 custom run gives 14/16; the 2 lifecycle cases pass in re-runs on the same day after a case-text fix. The browser chat flow and the live SSE stream in a browser were **not viewed** here.
 
+## AI usage log
+
+- **Product model:** Genie chat uses Gemini `gemini-3.5-flash-lite` through the AI SDK. Groq `openai/gpt-oss-120b` is a fallback, used only when the Google key is empty. Model ids come from env (`LLM_MODEL`, `GROQ_MODEL`).
+- **Eval judge:** `evals/judge.ts` makes one cached LLM call per unique refusal check (`refuse_or_alternative`), only after the deterministic checks pass. Judge calls and cost are on a separate line in each run.
+- **How the code was built:** the code, tests, docs, and eval analysis were written with an AI coding agent (Freebuff) in a shared session with the author. The author set the scope, reviewed the changes, and ran the deploys.
+- **Checks on AI output:** every change was checked with `npm run typecheck`, `npm test`, and `npm run build`. Agent behavior was checked with live eval runs against the seeded database. Real failures are logged in `evals/FAILURES.md`, including the cause and the fix.
+- **Guardrails do not depend on the model:** diet, allergen, and closed-restaurant checks, cart totals, the ₹2,000 two-step preview, and the confirmation id live in code (`lib/guardrails.ts`, `lib/commerce/`). The model's tool list has no `place_order`. Injection text in restaurant data stays out of model input (`ARCHITECTURE.md` §6.4).
+- **Data and numbers:** the seed dataset `twiggy_genie_v1` is unchanged. All eval numbers come from committed result files in `evals/results/` and were not edited by hand.
+
 ## Known limits
 
 - **Live deploy uses the same Neon database as local.** The production app is live at <https://twiggy-genie-eight-murex.vercel.app>. `GET /api/health` returns 200 with `database: configured`, and `npm run mcp:smoke -- --base https://twiggy-genie-eight-murex.vercel.app` passes all 12 check groups. The chat UI and the live tracking stream were **not viewed** in a browser on the live URL. Orders placed on the live URL and locally share one database.
@@ -223,7 +244,7 @@ It polls `track_order` (advances the simulator on read) every 2 s, sends `status
 - **Serverless time limit.** The stream closes after 55 s by design; the client reconnects and each reconnect advances the order on read. No background worker exists.
 - **Hinglish is best-effort.** The prompt and keyword lists cover common words and the eval cases; free-form Hinglish outside those words is handled by the model and is not guaranteed.
 - **Voice is browser-only.** Voice input needs a browser with Web Speech API support (Chrome or Edge, on `localhost` or HTTPS) and a microphone permission. Recognition language is Indian English (`en-IN`); free-form Hinglish speech may be transcribed in English words. Spoken replies use the browser's own voices.
-- **No group orders.** This bonus item from PLAN §10 was not built. Time-of-day picks and the Open-Meteo weather line are in the chat empty state.
+- **No group orders.** This bonus item was not built. Time-of-day picks and the Open-Meteo weather line are in the chat empty state.
 - **Rate limits and single-city assumptions.** `POST /api/eval/token` has no rate limit. ETA uses fixed city-centre coordinates from the profile.
 
 ## Layout
@@ -235,7 +256,7 @@ It polls `track_order` (advances the simulator on read) every 2 s, sends `status
 - `lib/auth/` — scrypt password hashing, tokens, sessions, signup/login/eval-token services.
 - `lib/validation/profile.ts` — input parsing for signup, profile updates, and the eval token (diet and allergen aliases).
 - `lib/api/http.ts` — JSON helpers and error wrapper for route handlers.
-- `lib/db/schema.ts` — all tables from PLAN §3.
+- `lib/db/schema.ts` — all 14 tables (see `ARCHITECTURE.md` §3).
 - `lib/db/data/` — the dataset `twiggy_genie_v1` copied as is (JSON and CSV, plus its README).
 - `lib/guardrails.ts` — diet matrix, allergen aliases, allergen name hints, `checkDish`.
 - `lib/commerce/` — city centres and ETA (`cities.ts`, `eta.ts`), search (`search.ts`), menus (`menu.ts`), cart (`cart.ts`, `cart-core.ts`, `dish-check.ts`), confirmations and orders (`orders.ts`), and the order simulator (`simulator.ts`).
